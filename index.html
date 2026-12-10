@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise SIF Simulation Portal — NISM Compliance &amp; RegTech Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee;--surface:#fff;--surface2:#f0ede8;--surface3:#e8e4de;--border:#ddd9d2;--border2:#c8c4bc;
+  --text:#1a1814;--muted:#6b6760;--hint:#aaa7a0;--accent:#c4832a;--accent-light:#f5e6d0;
+  --blue:#2a5fc4;--blue-light:#e0eaf5;--red:#c42a2a;--red-light:#f5e0e0;--green:#1f9d63;--green-light:#e0f5ec;
+  --mono:'IBM Plex Mono',monospace;--serif:'Playfair Display',serif;--sans:'DM Sans',sans-serif;--radius:10px;
+  --shadow:0 1px 4px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.65;min-height:100vh}
+b,strong{font-weight:500}
+.overlay{position:fixed;inset:0;background:rgba(26,24,20,.85);backdrop-filter:blur(4px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
+.hidden{display:none!important}
+.modal{background:var(--surface);border-radius:16px;padding:34px 38px;width:100%;max-width:500px;box-shadow:0 24px 64px rgba(0,0,0,.2)}
+.modal-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.modal-title{font-family:var(--serif);font-size:23px;margin-bottom:6px;line-height:1.3}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.frow{margin-bottom:12px}
+.frow label,.lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--sans);font-size:13px;padding:9px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#fff}
+textarea{resize:vertical;min-height:64px;line-height:1.55}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.05em;padding:10px 16px;border-radius:8px;border:none;cursor:pointer}
+.btn:hover{opacity:.88}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.blue{background:var(--blue)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}
+.btn.full{width:100%;padding:12px}
+.link{font-family:var(--mono);font-size:11px;color:var(--blue);cursor:pointer;text-decoration:underline;text-align:center;margin-top:14px}
+.err{background:var(--red-light);border:1px solid var(--red);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--red);margin-top:10px;font-family:var(--mono)}
+.hdr{background:var(--surface);border-bottom:1.5px solid var(--border);padding:0 24px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.hdr-t{font-family:var(--serif);font-size:17px}.hdr-s{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 12px 4px 4px;font-size:12px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px}
+.wrap{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 58px)}
+nav{background:var(--surface);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+.ng{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--hint);text-transform:uppercase;margin:14px 10px 6px}
+.ni{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:7px;font-size:13px;cursor:pointer;color:var(--text)}
+.ni:hover{background:var(--surface2)}.ni.on{background:var(--accent-light);font-weight:500}
+.ni .st{font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:8px;background:var(--surface3);color:var(--muted)}
+.ni .st.open{background:var(--green-light);color:var(--green)}.ni .st.done{background:var(--blue-light);color:var(--blue)}
+main{padding:30px 36px 80px;max-width:1120px}
+.sec{display:none}.sec.on{display:block}
+h1{font-family:var(--serif);font-size:27px;line-height:1.25;margin-bottom:6px}
+h2{font-family:var(--serif);font-size:19px;margin:26px 0 10px}
+h3{font-size:14px;font-weight:500;margin:18px 0 8px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.lead{color:var(--muted);font-size:14px;margin-bottom:18px;max-width:820px}
+p{margin-bottom:10px;font-size:14px}
+ul.b,ol.b{margin:4px 0 12px 22px;font-size:14px}ul.b li,ol.b li{margin-bottom:4px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.note{background:var(--blue-light);border-left:3px solid var(--blue);border-radius:6px;padding:11px 14px;font-size:13px;margin:12px 0}
+.warn{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:6px;padding:11px 14px;font-size:13px;margin:12px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px;background:var(--surface)}
+table.t th{background:var(--surface2);font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border:1px solid var(--border);font-weight:500}
+table.t td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}
+table.g td{padding:5px}table.g td.rh{font-size:12.5px;font-weight:500;background:var(--surface2);width:20%;padding:8px}
+table.g textarea{min-height:58px;font-size:12.5px}table.g input,table.g select{font-size:12.5px}
+.ev{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin-bottom:12px;overflow:hidden}
+.ev-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;background:var(--surface2)}
+.ev-id{font-family:var(--mono);font-size:11px;color:var(--accent);margin-right:10px}.ev-b{padding:14px 18px;display:none;font-size:13.5px}.ev.open .ev-b{display:block}
+.meta{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px}
+.locked{text-align:center;padding:60px 20px;color:var(--muted)}.locked .ic{font-size:30px;margin-bottom:10px}
+.cc{font-family:var(--mono);font-size:10px;color:var(--hint);text-align:right;margin-top:2px}
+.subbar{display:flex;gap:10px;align-items:center;margin:18px 0;flex-wrap:wrap}
+.res{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:16px 18px;margin:14px 0}
+.res .tot{font-family:var(--serif);font-size:26px}.res .prov{font-family:var(--mono);font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.peer{background:#fffdf8;border:1px dashed var(--border2);border-radius:var(--radius);padding:14px 16px;white-space:pre-wrap;font-size:12.5px;max-height:420px;overflow:auto}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--text);color:#fff;padding:11px 16px;border-radius:8px;font-size:13px;z-index:900;max-width:380px;box-shadow:var(--shadow)}
+.toast.bad{background:var(--red)}
+.banner{background:var(--red);color:#fff;text-align:center;font-family:var(--mono);font-size:11px;padding:6px}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.sw{position:relative;width:44px;height:24px;flex:none}.sw input{display:none}.sw span{position:absolute;inset:0;background:var(--surface3);border-radius:12px;cursor:pointer;transition:.2s}
+.sw span:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.sw input:checked+span{background:var(--green)}.sw input:checked+span:before{transform:translateX(20px)}
+.pill{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:10px;background:var(--surface3)}
+.pill.ok{background:var(--green-light);color:var(--green)}.pill.wait{background:var(--accent-light);color:var(--accent)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--surface2)}
+pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background:var(--surface2);padding:12px;border-radius:8px;max-height:360px;overflow:auto}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto}main{padding:20px}}
+</style>
+</head>
+<body>
+<div id="cfg-banner" class="banner hidden">Backend not configured: set API_URL in index.html to the Apps Script web app URL.</div>
+
+<!-- STUDENT LOGIN -->
+<div class="overlay" id="ov-login">
+  <div class="modal">
+    <div class="modal-kicker">NISM Compliance &amp; RegTech Lab</div>
+    <div class="modal-title">Sunrise AMC – SIF Minimum Investment Threshold Simulation</div>
+    <div class="modal-sub">Sign in with the details registered for this course. Feedback will be sent to this email address.</div>
+    <div class="frow"><label>Full name</label><input id="l-name" autocomplete="name"></div>
+    <div class="frow"><label>Roll number</label><input id="l-roll"></div>
+    <div class="frow"><label>Email address</label><input id="l-email" type="email" autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn full" onclick="doLogin()">Enter the simulation</button>
+    <div class="err hidden" id="l-err">Enter your name, roll number and a valid email address.</div>
+    <div class="link" onclick="showFac(true)">Faculty sign-in</div>
+  </div>
+</div>
+<!-- FACULTY LOGIN -->
+<div class="overlay hidden" id="ov-fac">
+  <div class="modal">
+    <div class="modal-kicker">Faculty access</div>
+    <div class="modal-title">Faculty dashboard</div>
+    <div class="modal-sub">Stage controls, submissions, AI evaluations, standard responses and feedback release.</div>
+    <div class="frow"><label>Password</label><input id="f-pass" type="password" onkeydown="if(event.key==='Enter')doFacLogin()"></div>
+    <button class="btn full blue" id="f-btn" onclick="doFacLogin()">Sign in</button>
+    <div class="err hidden" id="f-err"></div>
+    <div class="link" onclick="showFac(false)">Back to student sign-in</div>
+  </div>
+</div>
+
+<header class="hdr">
+  <div><div class="hdr-t">Sunrise AMC – SIF Simulation</div><div class="hdr-s">NISM COMPLIANCE &amp; REGTECH LAB · CAMSLENS REGULATORY INTELLIGENCE EXERCISE</div></div>
+  <div style="display:flex;gap:10px;align-items:center"><span class="chip"><span class="av" id="u-av">–</span><span id="u-name">–</span></span><button class="btn ghost" onclick="signOut()">Sign out</button></div>
+</header>
+
+<div class="wrap">
+<nav id="nav"></nav>
+<main>
+
+<!-- OVERVIEW -->
+<section class="sec" id="s-overview">
+  <div class="kicker">Overview</div>
+  <h1>SIF minimum investment threshold monitoring exception</h1>
+  <p class="lead">A four-part laboratory exercise in which CamsLens is used as a regulatory intelligence tool within a structured compliance workflow. All case entities, persons, amounts and records are fictional; regulatory references are to actual SEBI instruments.</p>
+  <table class="t"><tr><th>Part</th><th>Activity</th><th>CamsLens output used</th><th>Time</th></tr>
+    <tr><td><b>Pre-lab study pack</b></td><td>Read the assigned workbook section, circulars, Master Circular chapter and SEBI FAQs</td><td>None (Lab systems only)</td><td>Before session</td></tr>
+    <tr><td><b>Part A – Orientation</b></td><td>Review the SIF instruments in CamsLens; build the source map and rule-element grid; take the CamsLens quiz</td><td>Short summary, long summary, quiz</td><td>25 min</td></tr>
+    <tr><td><b>Part B – Questions in context</b></td><td>Answer six case questions using CamsLens FAQs; compare with the SEBI FAQs</td><td>FAQ</td><td>20 min</td></tr>
+    <tr><td><b>Part C – Case resolution</b></td><td>Stage 1: Compliance Executive investigates and reports. Stage 2: CCO independently reviews another student's report, decides and directs</td><td>Compliance handbook</td><td>75 min</td></tr>
+    <tr><td><b>Debrief</b></td><td>Faculty-led discussion</td><td>—</td><td>20 min</td></tr></table>
+  <h2>Assessment</h2>
+  <table class="t"><tr><th>Submission</th><th>Dimensions</th><th>Marks</th></tr>
+    <tr><td>Part A</td><td>Regulatory orientation: sources, rule elements, verification</td><td>10</td></tr>
+    <tr><td>Part B</td><td>FAQ application to case questions</td><td>15</td></tr>
+    <tr><td>Stage 1</td><td>Fact-finding and evidence discipline (15); regulatory verification and application (15); clarity (5)</td><td>35</td></tr>
+    <tr><td>Stage 2</td><td>Regulatory conclusion (10); risk assessment and independent judgment (20); action ownership and closure (10)</td><td>40</td></tr>
+    <tr><td colspan="2"><b>Total</b></td><td><b>100</b></td></tr></table>
+  <div class="note">AI evaluation is provisional. Final marks and feedback are released by faculty after review. Each part may be submitted once.</div>
+</section>
+
+<!-- PRE-LAB -->
+<section class="sec" id="s-prelab">
+  <div class="kicker">Pre-lab study pack</div>
+  <h1>Required reading before the RegTech Lab session</h1>
+  <p class="lead">Laboratory time is reserved for application. Complete the reading below before the session. SEBI instruments are available on www.sebi.gov.in under Legal → Circulars and Legal → Master Circulars.</p>
+  <table class="t"><tr><th>No.</th><th>Document</th><th>Focus</th><th>Status</th></tr>
+    <tr><td>1</td><td>NISM-Series-V-B: Mutual Fund Foundation Certification Examination workbook (September 2026)</td><td>Chapter 2, Section 2.2.5 (New types of funds – Specialized Investment Fund); Chapter 10 (Legal and Regulatory Environment)</td><td>Required</td></tr>
+    <tr><td>2</td><td>SEBI Master Circular for Mutual Funds dated 20 March 2026, Chapter 21 (Specialized Investment Funds), in particular paragraph 21.4 and paragraph 21.4.1</td><td>Current consolidated provisions on the threshold, aggregation and monitoring</td><td>Required</td></tr>
+    <tr><td>3</td><td>SEBI Circular No. SEBI/HO/IMD/IMD-I POD-1/P/CIR/2025/26 dated 27 February 2025 – Regulatory framework for SIF (Annexure, paragraphs 4.1 to 4.1.2) · <a href="https://www.sebi.gov.in/legal/circulars/feb-2025/regulatory-framework-for-specialized-investment-funds-sif-_92299.html" target="_blank" rel="noopener">SEBI page</a></td><td>Original framework; accredited investor exemption; exclusion of regular MF schemes</td><td>Required</td></tr>
+    <tr><td>4</td><td>SEBI Circular No. SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/54 dated 9 April 2025 – Clarification on regulatory framework for SIF</td><td>Threshold at PAN level across all investment strategies</td><td>Required</td></tr>
+    <tr><td>5</td><td>SEBI Circular No. SEBI/HO/IMD/IMD-I POD-1/P/CIR/2025/107 dated 29 July 2025 – Monitoring of Minimum Investment Threshold under SIF · <a href="https://www.sebi.gov.in/legal/circulars/jul-2025/monitoring-of-minimum-investment-threshold-under-specialized-investment-funds-sif-_95676.html" target="_blank" rel="noopener">SEBI page</a></td><td>Daily monitoring; active breach; freeze; 30-day notice; automatic redemption; responsibilities</td><td>Required</td></tr>
+    <tr><td>6</td><td>SEBI Frequently Asked Questions on Specialized Investment Funds (September 2026)</td><td>Investor-facing answers on the threshold, joint holdings and accredited investors</td><td>Required</td></tr>
+    <tr><td>7</td><td>SEBI (Mutual Funds) Regulations, 2026 (in force from 1 April 2026) – provisions relating to SIFs</td><td>Statutory basis</td><td>Background</td></tr></table>
+  <h2>How to read</h2>
+  <ol class="b"><li>Minimum investment threshold and the investors to whom it does not apply.</li><li>Aggregation basis, and which holdings are excluded.</li><li>Monitoring frequency and the party responsible.</li><li>What constitutes an active breach, and how a fall in market value is treated.</li><li>Consequences of a breach: restriction on units, investor notice, cure period and automatic redemption.</li><li>Responsibilities of the AMC, the RTA and the Depositories, and effective dates.</li></ol>
+  <h2>Pre-lab self-check (not graded)</h2>
+  <ol class="b"><li>An investor holds ₹6 lakh in one SIF strategy and ₹5 lakh in another strategy of the same SIF. Does the investor meet the threshold?</li><li>Do holdings in regular mutual fund schemes of the same AMC count towards the threshold?</li><li>An investor's aggregate SIF holding falls below ₹10 lakh solely because of a decline in NAV. Is this an active breach?</li><li>What must the AMC do when an active breach is detected, and within what period may the investor rebalance?</li><li>Which paragraph of the current Master Circular contains the minimum investment threshold?</li></ol>
+</section>
+
+<!-- RULES -->
+<section class="sec" id="s-rules">
+  <div class="kicker">CamsLens</div>
+  <h1>Rules for using CamsLens</h1>
+  <p class="lead">CamsLens is accessible only on RegTech Lab systems. The portal is not connected to CamsLens; you record your research findings here.</p>
+  <ul class="b">
+    <li>CamsLens is the <b>working research tool</b>; the SEBI circular, Master Circular and Regulations are the <b>authority</b>. Every proposition in a submission must cite the SEBI instrument and paragraph.</li>
+    <li>Record CamsLens outputs <b>in your own words</b>. Do not paste, download or copy CamsLens text out of the Lab systems.</li>
+    <li>Distinguish what the SEBI text states from CamsLens' explanation or inference.</li>
+    <li>Where the source is silent, record “not located in the source reviewed” rather than assuming a rule.</li>
+    <li>Do not rely on AI-generated interpretation as the sole basis for a restriction, a breach finding or an investor communication.</li></ul>
+  <table class="t"><tr><th>CamsLens output</th><th>Where you use it</th></tr>
+    <tr><td>Short summary</td><td>Part A – confirm which instruments are relevant</td></tr>
+    <tr><td>Long summary</td><td>Part A – identify operative provisions and rule elements</td></tr>
+    <tr><td>Quiz</td><td>Part A – test readiness before the case (recorded, not graded)</td></tr>
+    <tr><td>FAQ</td><td>Part B – resolve case-specific questions</td></tr>
+    <tr><td>Compliance handbook</td><td>Part C – convert rules into obligations, owners and controls</td></tr></table>
+</section>
+
+<section class="sec" id="s-A"></section>
+<section class="sec" id="s-B"></section>
+
+<!-- CASE BRIEF -->
+<section class="sec" id="s-brief">
+  <div class="kicker">Part C · Case file</div>
+  <h1>Case brief</h1>
+  <h2>Your assignment</h2>
+  <p>Sunrise Asset Management Company Ltd. (Sunrise AMC) manages a Specialized Investment Fund, Sunrise SIF, with two investment strategies. An internal control alert indicates that an investor's aggregate holding may have fallen below the minimum investment threshold. The monitoring dashboard and transaction records do not appear to tell the same story. Operations has not initiated a debit restriction or investor communication because it believes the investor remains above the threshold at the individual strategy level.</p>
+  <h2>Your roles</h2>
+  <table class="t"><tr><th>Stage</th><th>Role</th><th>Responsibility</th><th>Submission</th></tr>
+    <tr><td>1</td><td>Compliance Executive</td><td>Establish facts, review records, identify gaps, apply the regulatory position built in Parts A and B, verify against the SEBI text, and recommend next steps.</td><td>Preliminary Compliance Investigation Report</td></tr>
+    <tr><td>2</td><td>Chief Compliance Officer (CCO)</td><td>Independently assess an Executive report prepared by another student, test it against the CamsLens compliance handbook and the SEBI text, determine risk and investor impact, and issue proportionate directions.</td><td>CCO Decision Note and Action Tracker</td></tr></table>
+  <h2>What you should not assume</h2>
+  <ul class="b"><li>A dashboard alert does not, by itself, establish a regulatory breach.</li><li>A strategy-level balance may not answer the regulatory monitoring question. Verify the applicable aggregation and monitoring basis.</li><li>An internal threshold configuration is not proof of the legal threshold or the legal consequence of crossing it.</li><li>A CamsLens output is a research aid. Verify each proposition against the SEBI circular, the current Master Circular and any later amendment.</li><li>Separate established facts, allegations, assumptions, inferences and missing evidence.</li></ul>
+  <h2>Six questions to guide your work</h2>
+  <ol class="b"><li>What happened?</li><li>What is my role and what decision is required?</li><li>What do I know from reliable evidence?</li><li>What must I find out or verify?</li><li>What does the applicable regulatory framework require?</li><li>What should I recommend or direct, and why?</li></ol>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec" id="s-timeline">
+  <div class="kicker">Part C · Case file</div>
+  <h1>Event timeline</h1>
+  <p class="lead">Compiled from the evidence bundle. Entries are as recorded; they are not verified findings.</p>
+  <table class="t"><tr><th>Date / time</th><th>Event</th><th>Source</th></tr>
+    <tr><td>1 Oct 2026</td><td>Purchases: Strategy Alpha ₹6,00,000; Strategy Beta ₹5,00,000 (settled)</td><td>SIF-03</td></tr>
+    <tr><td>7 Dec 2026, 11:42 a.m.</td><td>Redemption: Strategy Alpha ₹90,000 (processed)</td><td>SIF-03</td></tr>
+    <tr><td>7 Dec 2026, 3:18 p.m.</td><td>Redemption: Strategy Beta ₹50,000 (processed)</td><td>SIF-03</td></tr>
+    <tr><td>7 Dec 2026, 6:00 p.m.</td><td>Strategy screens refreshed: Alpha ₹5,10,000; Beta ₹4,50,000</td><td>SIF-02</td></tr>
+    <tr><td>8 Dec 2026, 8:00 a.m.</td><td>Consolidated dashboard generated: total ₹9,60,000</td><td>SIF-02</td></tr>
+    <tr><td>8 Dec 2026, 9:05 a.m.</td><td>Purchase request: Strategy Beta ₹1,00,000 – pending; payment not confirmed</td><td>SIF-03</td></tr>
+    <tr><td>8 Dec 2026, 10:15 a.m.</td><td>Internal compliance alert to Compliance Executive</td><td>SIF-01</td></tr>
+    <tr><td>8 Dec 2026, 11:05 a.m.</td><td>Operations email: no PAN-level alert configured; no freeze or notice</td><td>SIF-04</td></tr>
+    <tr><td>8 Dec 2026</td><td>Product control note: threshold checked strategy-wise; no SEBI citation or sign-off</td><td>SIF-05</td></tr>
+    <tr><td>8 Dec 2026</td><td>Investor query; draft service reply (unsent, unapproved)</td><td>SIF-06</td></tr></table>
+</section>
+
+<!-- EVIDENCE -->
+<section class="sec" id="s-evidence">
+  <div class="kicker">Part C · Case file</div>
+  <h1>Evidence folder</h1>
+  <p class="lead">Documents SIF-01 to SIF-06. Click a document to open it.</p>
+  <div id="ev-list"></div>
+  <h2>Evidence limitations and requests</h2>
+  <ul class="b"><li>Obtain the complete investor-level ledger across all SIF strategies, folios, PAN-linked accounts and transaction statuses.</li><li>Obtain the RTA's timestamped source data, the valuation basis (cost or NAV) and a reconciliation of the consolidated and strategy dashboards.</li><li>Obtain the approved Investment Strategy Information Documents and the configuration and change logs for the threshold rule.</li><li>Obtain the investor communication history, restriction logs, exception reports and evidence of any prior threshold monitoring.</li><li>Confirm whether the pending purchase request is funded, accepted, allotted or merely initiated.</li></ul>
+</section>
+
+<section class="sec" id="s-S1"></section>
+<section class="sec" id="s-S2"></section>
+
+<!-- RESULTS -->
+<section class="sec" id="s-results">
+  <div class="kicker">My results</div>
+  <h1>Submissions and feedback</h1>
+  <p class="lead">Provisional AI evaluations appear immediately. Final marks and comments appear once released by faculty.</p>
+  <button class="btn ghost" onclick="loadResults()">Refresh</button>
+  <div id="results-box" style="margin-top:14px"></div>
+</section>
+
+<!-- FACULTY -->
+<section class="sec" id="s-fac">
+  <div class="kicker">Faculty</div>
+  <h1>Faculty dashboard</h1>
+  <div class="subbar"><button class="btn blue" onclick="loadFac()">Refresh data</button><button class="btn ghost" onclick="exportCSV()">Export CSV</button><span class="meta" id="fac-meta"></span></div>
+  <div class="card"><h3 style="margin-top:0">Stage controls</h3><div id="fac-stages"></div><div class="subbar"><button class="btn" onclick="saveStages()">Save stage settings</button></div></div>
+  <div class="card"><h3 style="margin-top:0">Submissions</h3>
+    <div class="subbar"><select id="fac-filter" style="width:auto" onchange="renderFacSubs()"><option value="">All parts</option><option value="A">Part A</option><option value="B">Part B</option><option value="S1">Stage 1</option><option value="S2">Stage 2</option></select></div>
+    <div style="overflow:auto"><table class="t" id="fac-subs"></table></div>
+    <div id="fac-detail"></div></div>
+  <div class="card"><h3 style="margin-top:0">Standard responses (server-side; never shown to students)</h3>
+    <p class="meta">Used by the AI evaluation for each part. Edit only after verifying the SEBI text.</p>
+    <div id="fac-std"></div><div class="subbar"><button class="btn" onclick="saveStandards()">Save standard responses</button><span class="meta" id="std-meta"></span></div></div>
+</section>
+
+</main></div>
+
+<script>
+// ═════════ CONFIGURATION ═════════
+const API_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const CONFIGURED = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(API_URL);
+
+// ═════════ STATE ═════════
+let STU = null, FAC_TOKEN = '', IS_FAC = false, STAGES = {A:false,B:false,S1:false,S2:false}, CUR = 'overview';
+let FAC = null, PEER = null, SUBMITTED = {};
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SS = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}, set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}, del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ═════════ EVIDENCE ═════════
+const EVIDENCE = [
+ ['SIF-01','Internal compliance alert',`<div class="meta">From: Manager – Investor Operations · To: Compliance Executive · 8 December 2026, 10:15 a.m.<br>Subject: SIF investor threshold – monitoring exception</div><p>Our daily SIF dashboard has flagged investor account group PAN ending 4821. Two redemptions were processed on 7 December. The consolidated investor view shows a remaining value of ₹9.60 lakh. The individual strategy screens show balances of ₹5.10 lakh and ₹4.50 lakh. The product team says the investor should be assessed strategy-wise and therefore no action is needed. No debit restriction or investor notice has been initiated. Please advise whether this requires a compliance incident.</p>`],
+ ['SIF-02','Investor holding snapshot',`<table class="t"><tr><th>Record</th><th>Investor / PAN</th><th>SIF strategy</th><th>Value as at 7 Dec 2026</th><th>System view</th></tr><tr><td>A</td><td>Aarav Mehta / PAN ending 4821</td><td>Strategy Alpha</td><td>₹5,10,000</td><td>Strategy dashboard</td></tr><tr><td>B</td><td>Aarav Mehta / PAN ending 4821</td><td>Strategy Beta</td><td>₹4,50,000</td><td>Strategy dashboard</td></tr><tr><td>C</td><td>Aarav Mehta / PAN ending 4821</td><td>Total shown</td><td>₹9,60,000</td><td>Consolidated dashboard</td></tr></table><p class="meta">The consolidated dashboard was generated at 8:00 a.m. on 8 December. The strategy screens were refreshed at 6:00 p.m. on 7 December. The records do not explain whether the values are at cost or at NAV, or whether pending transactions, linked folios or other holdings are included.</p>`],
+ ['SIF-03','Transaction extract',`<table class="t"><tr><th>Date / time</th><th>Transaction</th><th>Strategy</th><th>Amount</th><th>Status in extract</th></tr><tr><td>1 Oct 2026</td><td>Purchase</td><td>Alpha</td><td>₹6,00,000</td><td>Settled</td></tr><tr><td>1 Oct 2026</td><td>Purchase</td><td>Beta</td><td>₹5,00,000</td><td>Settled</td></tr><tr><td>7 Dec 2026, 11:42 a.m.</td><td>Redemption</td><td>Alpha</td><td>₹90,000</td><td>Processed</td></tr><tr><td>7 Dec 2026, 3:18 p.m.</td><td>Redemption</td><td>Beta</td><td>₹50,000</td><td>Processed</td></tr><tr><td>8 Dec 2026, 9:05 a.m.</td><td>Purchase request</td><td>Beta</td><td>₹1,00,000</td><td>Pending; payment not confirmed</td></tr></table><p class="meta">The extract is a teaching record, not a complete RTA transaction ledger. Identify what additional source records are needed.</p>`],
+ ['SIF-04','Operations email',`<div class="meta">From: Operations Manager · To: Head – Product; Compliance Executive · 8 December 2026, 11:05 a.m.<br>Subject: RE: SIF investor threshold – monitoring exception</div><p>The product dashboard was designed around strategy-level holdings. We have not configured a PAN-level alert for all cases. The team has not initiated a debit freeze, rebalancing communication or any investor notice. We are also unsure whether the pending purchase request should be counted. Please confirm the correct regulatory interpretation before we change the system.</p>`],
+ ['SIF-05','Product control note',`<div class="meta">Prepared by: Product Control Analyst · 8 December 2026</div><p>The product note refers to an internal minimum investment parameter of ₹10 lakh. It does not cite the SEBI circular or the paragraph from which the parameter was configured. The note says: ‘Threshold is checked separately for each strategy; any investor with a balance in more than one strategy is treated as compliant if each strategy remains active.’ No legal or compliance sign-off is attached.</p>`],
+ ['SIF-06','Investor service ticket',`<div class="meta">Ticket no.: INV-2026-1198 · 8 December 2026</div><p><b>Investor query:</b> ‘I redeemed part of my investment yesterday. I still have money in two SIF strategies. Please confirm whether I can make another redemption and whether any minimum holding requirement applies to me.’</p><p><b>Service agent response (draft, unsent):</b> ‘Your investments are above the minimum limit in each strategy. You may continue to transact normally.’ The response has not been approved by Compliance.</p>`]
+];
+
+// ═════════ FORMS ═════════
+const TA='ta', IN='in';
+const FORMS = {
+ A:{kicker:'Part A · 25 minutes', title:'Regulatory orientation', lead:'Open each instrument in CamsLens. Use the short summary to confirm relevance and the long summary to identify the operative provisions. Then take the CamsLens quiz.', outputs:'Short summary · Long summary · Quiz', blocks:[
+  {id:'A1', t:'grid', title:'A1. Source map – short and long summaries', rh:'Instrument', rows:['SIF framework circular, 27 Feb 2025','Clarification circular, 9 Apr 2025','Monitoring circular, 29 Jul 2025','MF Master Circular, 20 Mar 2026, Chapter 21','Any later amendment located'],
+   cols:[{l:'Short summary: why it is relevant (own words)',k:TA},{l:'Long summary: operative provisions identified',k:TA},{l:'SEBI paragraph verified',k:IN},{l:'Status',k:'sel',o:['','Matched','Qualified','Not found']}]},
+  {id:'A2', t:'grid', title:'A2. Rule-element grid', rh:'Rule element', rows:['Minimum investment threshold','Aggregation basis','Holdings excluded','Investors exempt','Monitoring frequency','Definition of active breach','Treatment of fall in market value','Restriction on units','Investor notice and cure period','Automatic redemption','Responsibilities (AMC, RTA, Depositories)','Current consolidated provision'],
+   cols:[{l:'Position per CamsLens (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Verified',k:'sel',o:['','Y','N']}]},
+  {id:'A3', t:'fields', title:'A3. CamsLens quiz record (not graded)', fields:[{l:'Date and time of attempt',k:IN},{l:'Score',k:IN},{l:'Questions answered incorrectly (topic)',k:TA},{l:'Rule element to revisit before Part C',k:TA}]}]},
+ B:{kicker:'Part B · 20 minutes', title:'Questions in context', lead:'Use the CamsLens FAQs to answer each case question. Then check the answer against the SEBI text and the SEBI FAQs on SIFs (September 2026).', outputs:'FAQ', blocks:[
+  {id:'B', t:'grid', title:'Case questions', rh:'Case question', rows:['B1. Is the threshold tested strategy-wise or at PAN level across all strategies?','B2. Which holdings count? Do regular MF schemes or a pending purchase count?','B3. Does a fall below the threshold caused by redemption differ from one caused by a fall in NAV?','B4. What must the AMC do on detecting an active breach, and within what period?','B5. May the AMC process a redemption that takes the investor below the threshold?','B6. Who is responsible for monitoring, systems and investor communication?'],
+   cols:[{l:'CamsLens FAQ used and its answer (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Consistent with SEBI FAQ?',k:'sel',o:['','Y','N','Not covered']},{l:'Application to Sunrise facts',k:TA}]}]},
+ S1:{kicker:'Part C · Stage 1 · 40 minutes', title:'Compliance Executive – Preliminary Investigation Report', lead:'To: Chief Compliance Officer · Subject: SIF minimum investment threshold – preliminary investigation. Apply the rule elements from Part A and the FAQ findings from Part B. Cite the SEBI paragraph for every proposition.', outputs:'Compliance handbook', blocks:[
+  {id:'R', t:'fields', title:'Report', fields:[
+   {l:'1. Executive summary',k:'big',h:'What is the issue? What is your preliminary risk view? What decision or direction do you seek from the CCO?'},
+   {l:'2. Chronology',k:'big',h:'Date and time, event, source record, the investor\'s aggregate holding after the event, and whether verified.'},
+   {l:'3. Facts and evidence',k:'big',h:'Separate established facts, system representations, allegations, assumptions and missing information.'},
+   {l:'4. Regulatory position verified',k:'big',h:'SEBI instrument, number, date, paragraph and current Master Circular provision for each proposition.'},
+   {l:'5. Application to the facts',k:'big',h:'Address the pending purchase request, the valuation basis and the inconsistent dashboards.'},
+   {l:'6. Risk and investor impact',k:'big',h:'Investor harm, transaction risk, regulatory exposure, control weakness and urgency.'},
+   {l:'7. Gaps and further checks',k:'big',h:'Records or confirmations still required, with owner and target time.'},
+   {l:'8. Recommendation to CCO',k:'big',h:'Proportionate interim steps and why they are lawful, necessary and proportionate.'}]},
+  {id:'EM', t:'grid', title:'Evidence matrix', rh:'#', rows:['1','2','3','4'], cols:[{l:'Issue / proposition',k:TA},{l:'Evidence supporting it',k:TA},{l:'Evidence against / limitation',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Preliminary finding',k:TA}]},
+  {id:'HB', t:'grid', title:'Compliance handbook to controls (columns 1–4)', note:'Use the CamsLens compliance handbook. Record obligations in your own words.', rh:'#', rows:['1','2','3','4','5','6'], cols:[{l:'Obligation (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Responsible entity',k:IN},{l:'Status at Sunrise (Met / Not met / Unknown) and evidence (SIF-xx)',k:TA}]}]},
+ S2:{kicker:'Part C · Stage 2 · 30 minutes', title:'Chief Compliance Officer – Decision Note and Action Tracker', lead:'To: Chief Executive Officer / relevant committee · Subject: Decision on SIF threshold monitoring exception. You are reviewing an Executive report prepared by another student. Do not merely endorse it.', outputs:'Compliance handbook', peer:true, blocks:[
+  {id:'R', t:'fields', title:'Decision note', fields:[
+   {l:'1. Decision required',k:'big',h:'The decision required and its time sensitivity.'},
+   {l:'2. Independent review of the Executive\'s report',k:'big',h:'Findings you accept, reject or require to be tested further, with reasons.'},
+   {l:'3. Compliance handbook cross-check',k:'big',h:'Each obligation engaged, its SEBI paragraph, and whether the Executive\'s recommendations address it.'},
+   {l:'4. Regulatory conclusion',k:'big',h:'Compliance, control deficiency, potential breach or unresolved question – and why.'},
+   {l:'5. Immediate directions',k:'big',h:'Interim controls, transaction handling, communication hold or review, escalation – each tied to verified authority and facts.'},
+   {l:'6. Corrective and preventive action',k:'big',h:'System, process, training, governance and testing actions.'},
+   {l:'7. Escalation and reporting',k:'big',h:'Senior management, Trustees, Board or SEBI – required or to be considered, and why. Do not assume an external reporting duty without verifying it.'},
+   {l:'8. Closure criteria',k:'big',h:'Evidence required to close each action and who will validate closure.'}]},
+  {id:'AT', t:'grid', title:'CCO action tracker', rh:'No.', rows:['1','2','3','4','5'], cols:[{l:'Direction / action',k:TA},{l:'Obligation and SEBI basis',k:IN},{l:'Owner',k:IN},{l:'Deadline',k:IN},{l:'Evidence of completion',k:IN},{l:'Escalation if overdue',k:IN}]},
+  {id:'DS', t:'grid', title:'Decision status', rh:'Category', rows:['Confirmed regulatory breach','Potential breach – further verification required','Control deficiency / process weakness','No breach established on present evidence','Interim precautionary action required'], cols:[{l:'Applies?',k:'sel',o:['','Yes','No']},{l:'Explanation',k:IN}]}]}
+};
+const LIMITS = {ta:800, in:200, big:3000};
+
+// ═════════ BACKEND ═════════
+function jsonp(action, data, cb, timeout){
+  if(!CONFIGURED){cb(null);return;}
+  const name='sun_cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const s=document.createElement('script'); let done=false;
+  const t=setTimeout(()=>{if(done)return;done=true;cleanup();cb(null);}, timeout||20000);
+  function cleanup(){try{delete window[name]}catch(e){} if(s.parentNode)s.parentNode.removeChild(s);}
+  window[name]=r=>{if(done)return;done=true;clearTimeout(t);cleanup();cb(r);};
+  s.onerror=()=>{if(done)return;done=true;clearTimeout(t);cleanup();cb(null);};
+  s.src=API_URL+'?action='+encodeURIComponent(action)+'&callback='+name+'&data='+encodeURIComponent(JSON.stringify(data||{}))+'&_='+Date.now();
+  document.head.appendChild(s);
+}
+async function post(payload){
+  if(!CONFIGURED) throw new Error('not configured');
+  await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+}
+function poll(rid, cb, limit){
+  const start=Date.now();
+  (function go(){
+    jsonp('result',{requestId:rid},r=>{
+      if(r&&r.status==='ready'){cb(r);return;}
+      if(r&&r.status==='error'){cb(r);return;}
+      if(Date.now()-start>(limit||120000)){cb({status:'timeout'});return;}
+      setTimeout(go,2500);
+    },15000);
+  })();
+}
+
+// ═════════ UI HELPERS ═════════
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200);}
+const NAV = [
+ {g:'Orientation'},{id:'overview',l:'Overview'},{id:'prelab',l:'Pre-lab study pack'},{id:'rules',l:'CamsLens rules'},
+ {g:'Lab exercise'},{id:'A',l:'Part A – Orientation',gate:'A'},{id:'B',l:'Part B – Questions',gate:'B'},
+ {g:'Part C – Case file'},{id:'brief',l:'Case brief',gate:'S1'},{id:'timeline',l:'Event timeline',gate:'S1'},{id:'evidence',l:'Evidence SIF-01 to 06',gate:'S1'},
+ {g:'Part C – Submissions'},{id:'S1',l:'Stage 1 – Executive',gate:'S1'},{id:'S2',l:'Stage 2 – CCO',gate:'S2'},
+ {g:'Feedback'},{id:'results',l:'My results',stu:true},{id:'fac',l:'Faculty dashboard',fac:true}
+];
+function renderNav(){
+  document.getElementById('nav').innerHTML=NAV.filter(n=>!(n.fac&&!IS_FAC)&&!(n.stu&&IS_FAC)).map(n=>{
+    if(n.g)return `<div class="ng">${n.g}</div>`;
+    let st='';
+    if(n.gate){const done=SUBMITTED[n.id]; st=done?'<span class="st done">Submitted</span>':(STAGES[n.gate]?'<span class="st open">Open</span>':'<span class="st">Locked</span>');}
+    return `<div class="ni${CUR===n.id?' on':''}" onclick="go('${n.id}')"><span>${n.l}</span>${st}</div>`;
+  }).join('');
+}
+function go(id){
+  CUR=id; document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on'); renderNav(); window.scrollTo(0,0);
+  const n=NAV.find(x=>x.id===id);
+  if(n&&n.gate) renderGated(id,n.gate);
+  if(id==='results') loadResults();
+  if(id==='fac') loadFac();
+}
+function renderGated(id,gate){
+  const sec=document.getElementById('s-'+id);
+  const open=STAGES[gate]||IS_FAC;
+  if(['brief','timeline','evidence'].includes(id)){
+    let lock=sec.querySelector('.locked'); if(!open){ if(!lock){sec.dataset.html=sec.dataset.html||sec.innerHTML; sec.innerHTML=lockedHTML();} }
+    else if(sec.dataset.html&&sec.querySelector('.locked')){sec.innerHTML=sec.dataset.html; if(id==='evidence')renderEvidence();}
+    return;
+  }
+  if(!open){sec.innerHTML=lockedHTML();return;}
+  if(!sec.dataset.built){buildForm(id); sec.dataset.built='1';}
+  if(id==='S2'&&!IS_FAC) loadPeer();
+}
+function lockedHTML(){return '<div class="locked"><div class="ic">🔒</div><div><b>This part is locked.</b></div><div>It will open when faculty releases it. <a href="#" onclick="refreshStages();return false">Check again</a></div></div>';}
+function renderEvidence(){
+  const box=document.getElementById('ev-list'); if(!box)return;
+  box.innerHTML=EVIDENCE.map(e=>`<div class="ev"><div class="ev-h" onclick="this.parentNode.classList.toggle('open')"><div><span class="ev-id">${e[0]}</span><b>${e[1]}</b></div><span class="meta" style="margin:0">Open / close</span></div><div class="ev-b">${e[2]}</div></div>`).join('');
+}
+
+// ═════════ FORMS ═════════
+function fieldHTML(key,k,opts,ph){
+  if(k==='sel') return `<select data-k="${key}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+  if(k===IN) return `<input data-k="${key}" maxlength="${LIMITS.in}"${ph?` placeholder="${esc(ph)}"`:''}>`;
+  const lim=LIMITS[k]||LIMITS.ta;
+  return `<textarea data-k="${key}" maxlength="${lim}" rows="${k==='big'?5:3}"${ph?` placeholder="${esc(ph)}"`:''}></textarea><div class="cc" data-cc="${key}">0 / ${lim}</div>`;
+}
+function buildForm(stage){
+  const F=FORMS[stage], sec=document.getElementById('s-'+stage);
+  let h=`<div class="kicker">${F.kicker}</div><h1>${F.title}</h1><p class="lead">${F.lead}</p><div class="warn"><b>CamsLens outputs for this part:</b> ${F.outputs}. Record findings in your own words and cite the SEBI paragraph. Drafts are saved in this browser.</div>`;
+  if(F.peer) h+=`<h2>Executive report assigned for review</h2><div id="peer-box" class="peer">Loading the report assigned to you…</div>`;
+  F.blocks.forEach(b=>{
+    h+=`<h2>${b.title}</h2>`; if(b.note)h+=`<p class="meta">${b.note}</p>`;
+    if(b.t==='grid'){
+      h+=`<div style="overflow:auto"><table class="t g"><tr><th>${b.rh}</th>${b.cols.map(c=>`<th>${c.l}</th>`).join('')}</tr>`;
+      b.rows.forEach((r,i)=>{h+=`<tr><td class="rh">${r}</td>${b.cols.map((c,j)=>`<td>${fieldHTML(`${b.id}.${i}.${j}`,c.k,c.o)}</td>`).join('')}</tr>`;});
+      h+='</table></div>';
+    } else {
+      b.fields.forEach((f,i)=>{h+=`<div class="frow"><label>${f.l}</label>${fieldHTML(`${b.id}.${i}`,f.k,f.o,f.h)}</div>`;});
+    }
+  });
+  h+=`<div class="subbar"><button class="btn" id="sub-${stage}" onclick="submitStage('${stage}')">Review and submit</button><span class="meta" id="sub-note-${stage}"></span></div><div id="res-${stage}"></div>`;
+  sec.innerHTML=h;
+  restoreDraft(stage);
+  sec.querySelectorAll('[data-k]').forEach(el=>{
+    el.addEventListener('input',()=>{updateCC(el);saveDraft(stage);});
+    el.addEventListener('change',()=>saveDraft(stage));
+    el.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text')||''; if(t.length>300) toast('Reminder: record CamsLens outputs in your own words. Do not paste CamsLens text.',true);});
+    updateCC(el);
+  });
+  if(SUBMITTED[stage]) lockForm(stage);
+}
+function updateCC(el){const c=document.querySelector(`[data-cc="${el.dataset.k}"]`);if(c)c.textContent=el.value.length+' / '+el.maxLength;}
+function draftKey(stage){return 'sunrise_draft_'+(STU?STU.roll:'x')+'_'+stage;}
+function collect(stage){const o={};document.querySelectorAll(`#s-${stage} [data-k]`).forEach(el=>{if(el.value.trim())o[el.dataset.k]=el.value.trim();});return o;}
+function saveDraft(stage){LS.set(draftKey(stage),JSON.stringify(collect(stage)));}
+function restoreDraft(stage){let d={};try{d=JSON.parse(LS.get(draftKey(stage))||'{}')}catch(e){} Object.keys(d).forEach(k=>{const el=document.querySelector(`#s-${stage} [data-k="${k}"]`);if(el)el.value=d[k];});}
+function answerText(stage,a){
+  const F=FORMS[stage]; let out=[`${F.title}`];
+  F.blocks.forEach(b=>{
+    out.push('\n== '+b.title+' ==');
+    if(b.t==='grid'){
+      b.rows.forEach((r,i)=>{const parts=b.cols.map((c,j)=>a[`${b.id}.${i}.${j}`]?`${c.l}: ${a[`${b.id}.${i}.${j}`]}`:null).filter(Boolean); if(parts.length)out.push(`- ${b.rh} ${r}: `+parts.join(' | '));});
+    } else b.fields.forEach((f,i)=>{if(a[`${b.id}.${i}`])out.push(`${f.l}:\n${a[`${b.id}.${i}`]}`);});
+  });
+  return out.join('\n');
+}
+function lockForm(stage){document.querySelectorAll(`#s-${stage} [data-k]`).forEach(el=>el.disabled=true);const b=document.getElementById('sub-'+stage);if(b){b.disabled=true;b.textContent='Submitted';}}
+
+let confirmPending={};
+function submitStage(stage){
+  if(IS_FAC){toast('Faculty preview: submissions are disabled.',true);return;}
+  const a=collect(stage), filled=Object.keys(a).length;
+  const note=document.getElementById('sub-note-'+stage), btn=document.getElementById('sub-'+stage);
+  if(filled<3){toast('Please complete the form before submitting.',true);return;}
+  if(stage==='S2'&&!PEER){toast('The Executive report to review has not loaded yet.',true);return;}
+  if(!confirmPending[stage]){confirmPending[stage]=true;btn.textContent='Confirm final submission';btn.classList.add('green');note.textContent=filled+' fields completed. Each part may be submitted once.';return;}
+  confirmPending[stage]=false; btn.disabled=true; btn.textContent='Submitting…'; btn.classList.remove('green');
+  const rid='rq_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+  const payload={type:'submit',requestId:rid,stage,name:STU.name,roll:STU.roll,email:STU.email,answers:a,answerText:answerText(stage,a),
+    peerReportId:stage==='S2'&&PEER?PEER.reportId:'', peerText:stage==='S2'&&PEER?PEER.text:''};
+  post(payload).then(()=>{
+    note.textContent='Submitted. AI evaluation in progress – this may take up to a minute…';
+    poll(rid,r=>{
+      if(r.status==='ready'){SUBMITTED[stage]=true;LS.set('sunrise_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();note.textContent='Submitted · reference '+(r.id||'');document.getElementById('res-'+stage).innerHTML=resultHTML(r.result);toast('Submission recorded and evaluated');}
+      else if(r.status==='error'){ if(/already submitted|recorded/i.test(r.error||'')){SUBMITTED[stage]=true;LS.set('sunrise_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();} else {btn.disabled=false;btn.textContent='Review and submit';} note.textContent=r.error||'Submission could not be processed.';}
+      else {note.textContent='Your submission was sent. The evaluation is taking longer than usual – check “My results” shortly. Do not resubmit.';SUBMITTED[stage]=true;LS.set('sunrise_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();}
+    });
+  }).catch(()=>{btn.disabled=false;btn.textContent='Review and submit';toast('Could not reach the server. Your draft is saved; please try again.',true);});
+}
+function resultHTML(r){
+  if(!r)return '';
+  const list=(t,a)=>a&&a.length?`<h3>${t}</h3><ul class="b">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  return `<div class="res"><div class="prov">Provisional AI evaluation · final marks after faculty review</div><div class="tot">${r.total} / ${r.max_total}</div>
+  <table class="t"><tr><th>Criterion</th><th>Score</th><th>Comment</th></tr>${(r.criteria||[]).map(c=>`<tr><td>${esc(c.name)}</td><td style="white-space:nowrap">${c.score} / ${c.max}</td><td>${esc(c.comment)}</td></tr>`).join('')}</table>
+  ${list('Strengths',r.strengths)}${list('Omissions',r.omissions)}${list('Unsupported assertions',r.unsupported_assertions)}${list('SEBI references to re-check',r.citations_to_verify)}${r.advice?`<h3>Advice</h3><p>${esc(r.advice)}</p>`:''}</div>`;
+}
+function loadPeer(){
+  const box=document.getElementById('peer-box'); if(!box)return;
+  if(PEER){box.textContent=PEER.text;return;}
+  jsonp('peer_report',{roll:STU.roll},r=>{
+    if(r&&r.ok){PEER={reportId:r.reportId,text:r.text};box.textContent='Report reference: '+r.reportId+'\n\n'+r.text;}
+    else box.innerHTML=esc((r&&r.error)||'The report could not be loaded.')+' <a href="#" onclick="loadPeer();return false">Try again</a>';
+  });
+}
+function loadResults(){
+  const box=document.getElementById('results-box'); if(!STU){box.innerHTML='';return;}
+  box.innerHTML='<p class="meta">Loading…</p>';
+  jsonp('my_results',{roll:STU.roll,email:STU.email},r=>{
+    if(!r||!r.ok){box.innerHTML='<p class="meta">Results could not be loaded.</p>';return;}
+    if(!r.results.length){box.innerHTML='<p class="meta">No submissions yet.</p>';return;}
+    box.innerHTML=r.results.map(x=>`<div class="card"><div class="meta">${esc(x.stageName)} · ${esc(x.id)} · ${new Date(x.time).toLocaleString()}</div>
+      ${x.finalScore!==undefined&&x.finalScore!==''?`<div class="res"><div class="prov" style="color:var(--green)">Final – released by faculty</div><div class="tot">${esc(x.finalScore)}${x.ai?' / '+x.ai.max_total:''}</div>${x.finalFeedback?`<p>${esc(x.finalFeedback)}</p>`:''}</div>`:`<span class="pill wait">${esc(x.status)}</span>`}
+      ${resultHTML(x.ai)}</div>`).join('');
+  });
+}
+
+// ═════════ SESSION ═════════
+function doLogin(){
+  const n=document.getElementById('l-name').value.trim(), r=document.getElementById('l-roll').value.trim(), e=document.getElementById('l-email').value.trim();
+  if(!n||!r||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){document.getElementById('l-err').classList.remove('hidden');return;}
+  STU={name:n,roll:r,email:e}; SS.set('sunrise_stu',JSON.stringify(STU)); startStudent();
+}
+function startStudent(){
+  IS_FAC=false; document.getElementById('ov-login').classList.add('hidden');
+  document.getElementById('u-name').textContent=STU.name+' · '+STU.roll;
+  document.getElementById('u-av').textContent=STU.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  ['A','B','S1','S2'].forEach(s=>{if(LS.get('sunrise_sub_'+STU.roll+'_'+s))SUBMITTED[s]=true;});
+  refreshStages(); go('overview');
+}
+function showFac(on){document.getElementById('ov-login').classList.toggle('hidden',on);document.getElementById('ov-fac').classList.toggle('hidden',!on);if(on)document.getElementById('f-pass').focus();}
+function doFacLogin(){
+  const p=document.getElementById('f-pass').value, err=document.getElementById('f-err');
+  if(!p){err.textContent='Enter the faculty password.';err.classList.remove('hidden');return;}
+  if(!CONFIGURED){err.textContent='Backend not configured.';err.classList.remove('hidden');return;}
+  document.getElementById('f-btn').disabled=true;
+  jsonp('faculty_login',{password:p},r=>{
+    document.getElementById('f-btn').disabled=false;
+    if(!r||!r.ok){err.textContent=(r&&r.error)||'Could not reach the server.';err.classList.remove('hidden');return;}
+    FAC_TOKEN=r.token; SS.set('sunrise_fac',FAC_TOKEN); startFaculty();
+  });
+}
+function startFaculty(){
+  IS_FAC=true; document.getElementById('ov-fac').classList.add('hidden'); document.getElementById('ov-login').classList.add('hidden');
+  document.getElementById('u-name').textContent='Faculty'; document.getElementById('u-av').textContent='F';
+  refreshStages(); go('fac');
+}
+function signOut(){SS.del('sunrise_stu');SS.del('sunrise_fac');location.reload();}
+function refreshStages(){
+  jsonp('public_data',{},r=>{
+    if(r&&r.ok){STAGES=Object.assign(STAGES,r.stages);}
+    renderNav(); const n=NAV.find(x=>x.id===CUR); if(n&&n.gate)renderGated(CUR,n.gate);
+  });
+}
+setInterval(()=>{if(STU&&!IS_FAC)refreshStages();},60000);
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&(e.key==='F'||e.key==='f')){e.preventDefault();showFac(true);}});
+
+// ═════════ FACULTY ═════════
+function loadFac(){
+  if(!IS_FAC)return;
+  document.getElementById('fac-meta').textContent='Loading…';
+  jsonp('faculty_data',{token:FAC_TOKEN},r=>{
+    if(!r||!r.ok){document.getElementById('fac-meta').textContent=(r&&r.error)||'Could not load data';if(r&&r.error==='Unauthorised'){toast('Faculty session expired. Please sign in again.',true);signOut();}return;}
+    FAC=r; STAGES=Object.assign(STAGES,r.stages);
+    document.getElementById('fac-meta').textContent=r.submissions.length+' submissions · updated '+new Date().toLocaleTimeString();
+    renderFacStages(); renderFacSubs(); renderStd(); renderNav();
+  },30000);
+}
+const STAGE_LBL={A:'Part A – Orientation',B:'Part B – Questions in context',S1:'Part C, Stage 1 – Compliance Executive (also opens the case file)',S2:'Part C, Stage 2 – CCO'};
+function renderFacStages(){
+  document.getElementById('fac-stages').innerHTML=Object.keys(STAGE_LBL).map(s=>`<div class="tog"><span>${STAGE_LBL[s]}</span><label class="sw"><input type="checkbox" id="stg-${s}"${STAGES[s]?' checked':''}><span></span></label></div>`).join('');
+}
+function saveStages(){
+  const st={};Object.keys(STAGE_LBL).forEach(s=>st[s]=document.getElementById('stg-'+s).checked);
+  jsonp('save_stage',{token:FAC_TOKEN,stages:st},r=>{if(r&&r.ok){STAGES=r.stages;renderNav();toast('Stage settings saved');}else toast((r&&r.error)||'Could not save',true);});
+}
+function renderFacSubs(){
+  if(!FAC)return; const f=document.getElementById('fac-filter').value;
+  const rows=FAC.submissions.filter(s=>!f||s.stage===f);
+  document.getElementById('fac-subs').innerHTML='<tr><th>Time</th><th>Name</th><th>Roll</th><th>Part</th><th>AI score</th><th>Final</th><th>Status</th></tr>'+
+    (rows.length?rows.map(s=>`<tr class="click" onclick="showSub('${s.id}')"><td>${new Date(s.time).toLocaleString()}</td><td>${esc(s.name)}</td><td>${esc(s.roll)}</td><td>${s.stage}</td><td>${s.aiStatus==='done'?s.aiTotal+' / '+s.aiMax:'<span class="pill wait">'+esc(s.aiStatus)+'</span>'}</td><td>${esc(s.finalScore)}</td><td><span class="pill ${String(s.status).indexOf('Released')===0?'ok':'wait'}">${esc(s.status)}</span></td></tr>`).join(''):'<tr><td colspan="7" class="meta">No submissions</td></tr>');
+}
+function showSub(id){
+  const s=FAC.submissions.find(x=>x.id===id); if(!s)return;
+  document.getElementById('fac-detail').innerHTML=`<div class="card" style="border-color:var(--blue)"><div class="meta">${esc(s.id)} · ${esc(s.name)} (${esc(s.roll)}) · ${esc(s.email)}${s.peerReportId?' · reviewed report '+esc(s.peerReportId):''}</div>
+    <h3>Submission</h3><pre class="ans">${esc(s.answerText)}</pre>${s.ai?resultHTML(s.ai):'<p class="meta">No AI evaluation yet.</p>'}
+    <div style="display:grid;grid-template-columns:160px 1fr;gap:12px;margin-top:10px"><div class="frow"><label>Final score</label><input id="fd-score" value="${esc(s.finalScore!==''?s.finalScore:(s.aiTotal||''))}"></div>
+    <div class="frow"><label>Faculty comments (included in email)</label><textarea id="fd-note" rows="3">${esc(s.finalFeedback||'')}</textarea></div></div>
+    <div class="subbar"><button class="btn green" onclick="approve('${s.id}',true)">Approve and email feedback</button><button class="btn ghost" onclick="approve('${s.id}',false)">Approve without email</button><button class="btn ghost" onclick="reEval('${s.id}')">Re-run AI evaluation</button></div></div>`;
+  document.getElementById('fac-detail').scrollIntoView({behavior:'smooth'});
+}
+function approve(id,send){
+  const note=document.getElementById('fd-note').value;
+  if(note.length>1500){toast('Keep faculty comments under 1,500 characters.',true);return;}
+  jsonp('approve',{token:FAC_TOKEN,id,finalScore:document.getElementById('fd-score').value,finalFeedback:note,send},r=>{if(r&&r.ok){toast(send?'Approved and emailed':'Approved');loadFac();document.getElementById('fac-detail').innerHTML='';}else toast((r&&r.error)||'Could not approve',true);},40000);
+}
+function reEval(id){toast('Re-running evaluation…');jsonp('re_evaluate',{token:FAC_TOKEN,id},r=>{if(r&&r.ok){toast('Evaluation updated');loadFac();}else toast((r&&r.error)||'Evaluation failed',true);},120000);}
+function renderStd(){
+  const names={A:'Part A',B:'Part B',S1:'Stage 1',S2:'Stage 2'};
+  document.getElementById('fac-std').innerHTML=Object.keys(names).map(s=>`<div class="frow"><label>${names[s]} – rubric: ${(FAC.rubrics[s]||[]).map(r=>esc(r.name)+' ('+r.max+')').join('; ')}</label><textarea id="std-${s}" rows="7" maxlength="20000">${esc(FAC.standards[s]||'')}</textarea></div>`).join('');
+  document.getElementById('std-meta').textContent=FAC.standardsSavedAt?'Last saved '+new Date(FAC.standardsSavedAt).toLocaleString():'Using default standard responses';
+}
+function saveStandards(){
+  const st={};['A','B','S1','S2'].forEach(s=>st[s]=document.getElementById('std-'+s).value);
+  const before=FAC.standardsSavedAt;
+  post({type:'faculty_save_standards',token:FAC_TOKEN,standards:st}).then(()=>{
+    setTimeout(()=>jsonp('standards_status',{token:FAC_TOKEN},r=>{
+      if(r&&r.ok&&r.savedAt&&r.savedAt!==before){FAC.standardsSavedAt=r.savedAt;FAC.standards=st;renderStd();toast('Standard responses saved');}
+      else toast('Save could not be confirmed. Refresh and check.',true);
+    }),2500);
+  }).catch(()=>toast('Could not reach the server',true));
+}
+function exportCSV(){
+  if(!FAC){toast('Load data first',true);return;}
+  const cols=['id','time','name','roll','email','stage','aiTotal','aiMax','finalScore','status','emailed','peerReportId','finalFeedback','answerText'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv=[cols.join(',')].concat(FAC.submissions.map(s=>cols.map(c=>q(s[c])).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='sunrise_sif_submissions.csv';a.click();
+}
+
+// ═════════ INIT ═════════
+(function init(){
+  if(!CONFIGURED)document.getElementById('cfg-banner').classList.remove('hidden');
+  renderEvidence();
+  const f=SS.get('sunrise_fac'), s=SS.get('sunrise_stu');
+  if(f){FAC_TOKEN=f;startFaculty();return;}
+  if(s){try{STU=JSON.parse(s);startStudent();return;}catch(e){}}
+  renderNav();
+})();
+</script>
+</body>
+</html>
