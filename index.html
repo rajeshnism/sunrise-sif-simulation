@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sunrise SIF Simulation Portal — NISM Compliance &amp; RegTech Lab</title>
+<title>Sunrise AMC Nomination and Transmission Simulation — NISM Compliance &amp; RegTech Lab</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -91,7 +91,7 @@ pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background
 <div class="overlay" id="ov-login">
   <div class="modal">
     <div class="modal-kicker">NISM Compliance &amp; RegTech Lab</div>
-    <div class="modal-title">Sunrise AMC – SIF Minimum Investment Threshold Simulation</div>
+    <div class="modal-title">Sunrise AMC – Nomination and Transmission Compliance Simulation</div>
     <div class="modal-sub">Sign in with the details registered for this course. Feedback will be sent to this email address.</div>
     <div class="frow"><label>Full name</label><input id="l-name" autocomplete="name"></div>
     <div class="frow"><label>Roll number</label><input id="l-roll"></div>
@@ -115,7 +115,7 @@ pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background
 </div>
 
 <header class="hdr">
-  <div><div class="hdr-t">Sunrise AMC – SIF Simulation</div><div class="hdr-s">NISM COMPLIANCE &amp; REGTECH LAB · CAMSLENS REGULATORY INTELLIGENCE EXERCISE</div></div>
+  <div><div class="hdr-t">Sunrise AMC – Nomination and Transmission</div><div class="hdr-s">NISM COMPLIANCE &amp; REGTECH LAB · CAMSLENS REGULATORY INTELLIGENCE EXERCISE</div></div>
   <div style="display:flex;gap:10px;align-items:center"><span class="chip"><span class="av" id="u-av">–</span><span id="u-name">–</span></span><button class="btn ghost" onclick="signOut()">Sign out</button></div>
 </header>
 
@@ -126,12 +126,12 @@ pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background
 <!-- OVERVIEW -->
 <section class="sec" id="s-overview">
   <div class="kicker">Overview</div>
-  <h1>SIF minimum investment threshold monitoring exception</h1>
+  <h1>Nomination and transmission compliance review</h1>
   <p class="lead">A four-part laboratory exercise in which CamsLens is used as a regulatory intelligence tool within a structured compliance workflow. All case entities, persons, amounts and records are fictional; regulatory references are to actual SEBI instruments.</p>
   <table class="t"><tr><th>Part</th><th>Activity</th><th>CamsLens output used</th><th>Time</th></tr>
-    <tr><td><b>Pre-lab study pack</b></td><td>Read the assigned workbook section, circulars, Master Circular chapter and SEBI FAQs</td><td>None (Lab systems only)</td><td>Before session</td></tr>
-    <tr><td><b>Part A – Orientation</b></td><td>Review the SIF instruments in CamsLens; build the source map and rule-element grid; take the CamsLens quiz</td><td>Short summary, long summary, quiz</td><td>25 min</td></tr>
-    <tr><td><b>Part B – Questions in context</b></td><td>Answer six case questions using CamsLens FAQs; compare with the SEBI FAQs</td><td>FAQ</td><td>20 min</td></tr>
+    <tr><td><b>Pre-lab study pack</b></td><td>Read the two SEBI circulars of 29 May 2026 and 23 July 2026, with their annexures, and the workbook chapter on investor services</td><td>None (Lab systems only)</td><td>Before session</td></tr>
+    <tr><td><b>Part A – Orientation</b></td><td>Review both circulars in CamsLens; build the source map and rule-element grid; take the CamsLens quiz</td><td>Short summary, long summary, quiz</td><td>25 min</td></tr>
+    <tr><td><b>Part B – Questions in context</b></td><td>Answer six case questions using the CamsLens FAQs; verify each answer against the SEBI circular text</td><td>FAQ</td><td>20 min</td></tr>
     <tr><td><b>Part C – Case resolution</b></td><td>Stage 1: Compliance Executive investigates and reports. Stage 2: CCO independently reviews another student's report, decides and directs</td><td>Compliance handbook</td><td>75 min</td></tr>
     <tr><td><b>Debrief</b></td><td>Faculty-led discussion</td><td>—</td><td>20 min</td></tr></table>
   <h2>Assessment</h2>
@@ -148,19 +148,16 @@ pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background
 <section class="sec" id="s-prelab">
   <div class="kicker">Pre-lab study pack</div>
   <h1>Required reading before the RegTech Lab session</h1>
-  <p class="lead">Laboratory time is reserved for application. Complete the reading below before the session. SEBI instruments are available on www.sebi.gov.in under Legal → Circulars and Legal → Master Circulars.</p>
+  <p class="lead">Laboratory time is reserved for application. Complete the reading below before the session. SEBI circulars are available on www.sebi.gov.in under Legal → Circulars.</p>
   <table class="t"><tr><th>No.</th><th>Document</th><th>Focus</th><th>Status</th></tr>
-    <tr><td>1</td><td>NISM-Series-V-B: Mutual Fund Foundation Certification Examination workbook (September 2026)</td><td>Chapter 2, Section 2.2.5 (New types of funds – Specialized Investment Fund); Chapter 10 (Legal and Regulatory Environment)</td><td>Required</td></tr>
-    <tr><td>2</td><td>SEBI Master Circular for Mutual Funds dated 20 March 2026, Chapter 21 (Specialized Investment Funds), in particular paragraph 21.4 and paragraph 21.4.1</td><td>Current consolidated provisions on the threshold, aggregation and monitoring</td><td>Required</td></tr>
-    <tr><td>3</td><td>SEBI Circular No. SEBI/HO/IMD/IMD-I POD-1/P/CIR/2025/26 dated 27 February 2025 – Regulatory framework for SIF (Annexure, paragraphs 4.1 to 4.1.2) · <a href="https://www.sebi.gov.in/legal/circulars/feb-2025/regulatory-framework-for-specialized-investment-funds-sif-_92299.html" target="_blank" rel="noopener">SEBI page</a></td><td>Original framework; accredited investor exemption; exclusion of regular MF schemes</td><td>Required</td></tr>
-    <tr><td>4</td><td>SEBI Circular No. SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/54 dated 9 April 2025 – Clarification on regulatory framework for SIF</td><td>Threshold at PAN level across all investment strategies</td><td>Required</td></tr>
-    <tr><td>5</td><td>SEBI Circular No. SEBI/HO/IMD/IMD-I POD-1/P/CIR/2025/107 dated 29 July 2025 – Monitoring of Minimum Investment Threshold under SIF · <a href="https://www.sebi.gov.in/legal/circulars/jul-2025/monitoring-of-minimum-investment-threshold-under-specialized-investment-funds-sif-_95676.html" target="_blank" rel="noopener">SEBI page</a></td><td>Daily monitoring; active breach; freeze; 30-day notice; automatic redemption; responsibilities</td><td>Required</td></tr>
-    <tr><td>6</td><td>SEBI Frequently Asked Questions on Specialized Investment Funds (September 2026)</td><td>Investor-facing answers on the threshold, joint holdings and accredited investors</td><td>Required</td></tr>
-    <tr><td>7</td><td>SEBI (Mutual Funds) Regulations, 2026 (in force from 1 April 2026) – provisions relating to SIFs</td><td>Statutory basis</td><td>Background</td></tr></table>
+    <tr><td>1</td><td>SEBI Circular No. SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676 dated 29 May 2026 – Ease of doing investments: Modified Norms for Nomination in Demat Accounts and Mutual Fund Folios, with Annexure A (nomination form) and Annexure B (opt-out declaration)</td><td>Default nomination for single-holder folios; opt-out; joint folios; up to three nominees; online and offline validation; statements, nudges and pop-ups; effective 1 September 2026</td><td>Required</td></tr>
+    <tr><td>2</td><td>SEBI Circular No. HO/38/13/11(14)2026-MIRSD-POD/I/17111/2026 dated 23 July 2026 – Ease of Doing Investment and Ease of Doing Business: Simplification and standardisation of the framework for transmission of securities, with its annexures and monthly reporting format</td><td>Nominee and no-nominee cases; Quick Transmission Processing and simplified documentation thresholds; probate; affidavit-cum-NOC; acknowledgement; 21-day limit; rule of survivorship; monthly reporting</td><td>Required</td></tr>
+    <tr><td>3</td><td>NISM-Series-V-A: Mutual Fund Distributors Certification Examination workbook – chapter on investor services</td><td>Nomination and transmission in mutual fund folios</td><td>Required</td></tr>
+    <tr><td>4</td><td>Companies Act, 2013 – Section 56 and Table F, clause 23</td><td>Rule of survivorship for joint holders</td><td>Background</td></tr></table>
   <h2>How to read</h2>
-  <ol class="b"><li>Minimum investment threshold and the investors to whom it does not apply.</li><li>Aggregation basis, and which holdings are excluded.</li><li>Monitoring frequency and the party responsible.</li><li>What constitutes an active breach, and how a fall in market value is treated.</li><li>Consequences of a breach: restriction on units, investor notice, cure period and automatic redemption.</li><li>Responsibilities of the AMC, the RTA and the Depositories, and effective dates.</li></ol>
+  <ol class="b"><li>When nomination is mandatory, when it is optional, and how an investor opts out.</li><li>How a nomination is made and validated online and offline, and what the form must capture.</li><li>What regulated entities must show in statements and send to investors without a nomination.</li><li>What a nominee receives, and in what capacity.</li><li>Which documents are required in each transmission category, and what may not be asked for.</li><li>Acknowledgement, timelines, reasons in writing and reporting to SEBI.</li></ol>
   <h2>Pre-lab self-check (not graded)</h2>
-  <ol class="b"><li>An investor holds ₹6 lakh in one SIF strategy and ₹5 lakh in another strategy of the same SIF. Does the investor meet the threshold?</li><li>Do holdings in regular mutual fund schemes of the same AMC count towards the threshold?</li><li>An investor's aggregate SIF holding falls below ₹10 lakh solely because of a decline in NAV. Is this an active breach?</li><li>What must the AMC do when an active breach is detected, and within what period may the investor rebalance?</li><li>Which paragraph of the current Master Circular contains the minimum investment threshold?</li></ol>
+  <ol class="b"><li>From which date must every new single-holder folio carry either a nomination or an opt-out declaration?</li><li>How many witnesses are needed when a nomination form carries a thumb impression?</li><li>If two nominees are named without a percentage share, how are the units divided?</li><li>Is probate of a will mandatory for transmission under the revised framework?</li><li>Within how many days must a transmission claim be processed, and from when does the period run?</li></ol>
 </section>
 
 <!-- RULES -->
@@ -190,14 +187,19 @@ pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background
   <div class="kicker">Part C · Case file</div>
   <h1>Case brief</h1>
   <h2>Your assignment</h2>
-  <p>Sunrise Asset Management Company Ltd. (Sunrise AMC) manages a Specialized Investment Fund, Sunrise SIF, with two investment strategies. An internal control alert indicates that an investor's aggregate holding may have fallen below the minimum investment threshold. The monitoring dashboard and transaction records do not appear to tell the same story. Operations has not initiated a debit restriction or investor communication because it believes the investor remains above the threshold at the individual strategy level.</p>
-  <h2>Your roles</h2>
+  <p>Sunrise Asset Management Company Ltd. (Sunrise AMC) manages the schemes of Sunrise Mutual Fund. Its registrar and transfer agent is Orbit Registry Services Pvt. Ltd. (Orbit RTA). On 10 December 2026 the Chief Compliance Officer received an investor complaint about a delayed transmission claim. An internal review of nomination and transmission processing since the two SEBI circulars took effect has found three problem folios and two system gaps.</p>
+  <table class="t"><tr><th>Folio</th><th>Holder</th><th>Issue reported</th></tr>
+    <tr><td>SN-4471</td><td>Mr Arvind Rao, single holder; folio opened online on 15 Sep 2026</td><td>Folio opened with neither a nomination nor an opt-out declaration</td></tr>
+    <tr><td>SN-1093</td><td>Late Mrs Kamala Iyer, single holder since 2019; units held in statement-of-account form, value ₹18.4 lakh</td><td>Offline nomination of 20 Sep 2026 by thumb impression; transmission claim still pending</td></tr>
+    <tr><td>SN-2208</td><td>Mr and Mrs Desai, joint holders (“anyone or survivor”)</td><td>After Mr Desai's death, the RTA asked the surviving holder for fresh KYC, an indemnity bond and an NOC</td></tr></table>
+  <p>System gaps reported: nomination status in statements of account, and investor nudges and pop-ups for folios without a nomination. The status of monthly transmission reporting to SEBI is to be checked.</p>
+<h2>Your roles</h2>
   <table class="t"><tr><th>Stage</th><th>Role</th><th>Responsibility</th><th>Submission</th></tr>
     <tr><td>1</td><td>Compliance Executive</td><td>Establish facts, review records, identify gaps, apply the regulatory position built in Parts A and B, verify against the SEBI text, and recommend next steps.</td><td>Preliminary Compliance Investigation Report</td></tr>
     <tr><td>2</td><td>Chief Compliance Officer (CCO)</td><td>Independently assess an Executive report prepared by another student, test it against the CamsLens compliance handbook and the SEBI text, determine risk and investor impact, and issue proportionate directions.</td><td>CCO Decision Note and Action Tracker</td></tr></table>
   <h2>What you should not assume</h2>
-  <ul class="b"><li>A dashboard alert does not, by itself, establish a regulatory breach.</li><li>A strategy-level balance may not answer the regulatory monitoring question. Verify the applicable aggregation and monitoring basis.</li><li>An internal threshold configuration is not proof of the legal threshold or the legal consequence of crossing it.</li><li>A CamsLens output is a research aid. Verify each proposition against the SEBI circular, the current Master Circular and any later amendment.</li><li>Separate established facts, allegations, assumptions, inferences and missing evidence.</li></ul>
-  <h2>Six questions to guide your work</h2>
+  <ul class="b"><li>A form on file is not proof of a valid nomination. Test it against the requirements for its mode of submission.</li><li>An RTA's document request is not proof of what the framework requires.</li><li>A delay is not a breach until you have fixed the date on which all required documents were received.</li><li>A CamsLens output is a research aid. Verify each proposition against the SEBI circular, and record where CamsLens is silent or imprecise.</li><li>Separate established facts, allegations, assumptions, inferences and missing evidence.</li></ul>
+<h2>Six questions to guide your work</h2>
   <ol class="b"><li>What happened?</li><li>What is my role and what decision is required?</li><li>What do I know from reliable evidence?</li><li>What must I find out or verify?</li><li>What does the applicable regulatory framework require?</li><li>What should I recommend or direct, and why?</li></ol>
 </section>
 
@@ -206,27 +208,30 @@ pre.ans{white-space:pre-wrap;font-family:var(--sans);font-size:12.5px;background
   <div class="kicker">Part C · Case file</div>
   <h1>Event timeline</h1>
   <p class="lead">Compiled from the evidence bundle. Entries are as recorded; they are not verified findings.</p>
-  <table class="t"><tr><th>Date / time</th><th>Event</th><th>Source</th></tr>
-    <tr><td>1 Oct 2026</td><td>Purchases: Strategy Alpha ₹6,00,000; Strategy Beta ₹5,00,000 (settled)</td><td>SIF-03</td></tr>
-    <tr><td>7 Dec 2026, 11:42 a.m.</td><td>Redemption: Strategy Alpha ₹90,000 (processed)</td><td>SIF-03</td></tr>
-    <tr><td>7 Dec 2026, 3:18 p.m.</td><td>Redemption: Strategy Beta ₹50,000 (processed)</td><td>SIF-03</td></tr>
-    <tr><td>7 Dec 2026, 6:00 p.m.</td><td>Strategy screens refreshed: Alpha ₹5,10,000; Beta ₹4,50,000</td><td>SIF-02</td></tr>
-    <tr><td>8 Dec 2026, 8:00 a.m.</td><td>Consolidated dashboard generated: total ₹9,60,000</td><td>SIF-02</td></tr>
-    <tr><td>8 Dec 2026, 9:05 a.m.</td><td>Purchase request: Strategy Beta ₹1,00,000 – pending; payment not confirmed</td><td>SIF-03</td></tr>
-    <tr><td>8 Dec 2026, 10:15 a.m.</td><td>Internal compliance alert to Compliance Executive</td><td>SIF-01</td></tr>
-    <tr><td>8 Dec 2026, 11:05 a.m.</td><td>Operations email: no PAN-level alert configured; no freeze or notice</td><td>SIF-04</td></tr>
-    <tr><td>8 Dec 2026</td><td>Product control note: threshold checked strategy-wise; no SEBI citation or sign-off</td><td>SIF-05</td></tr>
-    <tr><td>8 Dec 2026</td><td>Investor query; draft service reply (unsent, unapproved)</td><td>SIF-06</td></tr></table>
+  <table class="t"><tr><th>Date</th><th>Event</th><th>Source</th></tr>
+    <tr><td>15 Sep 2026</td><td>Folio SN-4471 opened online; nomination screen shows “Skip for now”; no opt-out declaration captured</td><td>NT-01</td></tr>
+    <tr><td>20 Sep 2026</td><td>Mrs Iyer submits offline nomination for SN-1093: thumb impression, one witness; nominees Ravi (son) and Meena (daughter); no percentage share</td><td>NT-02</td></tr>
+    <tr><td>1 Oct 2026</td><td>Mr Desai (SN-2208) dies</td><td>NT-04</td></tr>
+    <tr><td>2 Oct 2026</td><td>Mrs Iyer dies; a third son, Anil Iyer, lives in Singapore</td><td>NT-03</td></tr>
+    <tr><td>10 Oct 2026</td><td>Ravi Iyer lodges transmission claim with request form, QR-coded death certificate and statement of account</td><td>NT-03</td></tr>
+    <tr><td>12 Oct 2026</td><td>Mrs Desai asks for deletion of her husband's name, enclosing his death certificate</td><td>NT-04</td></tr>
+    <tr><td>14 Oct 2026</td><td>Orbit RTA sends a general acknowledgement to Ravi Iyer; no documents listed as missing</td><td>NT-03</td></tr>
+    <tr><td>19 Oct 2026</td><td>Orbit RTA asks Mrs Desai for fresh KYC, an indemnity bond and an NOC</td><td>NT-04</td></tr>
+    <tr><td>5 Nov 2026</td><td>Orbit RTA treats the nomination as invalid; asks for probate of will, separate affidavit and NOC, and an indemnity bond from all legal heirs</td><td>NT-03</td></tr>
+    <tr><td>18 Nov 2026</td><td>All documents asked for are received, including notarised affidavit-cum-NOC from Meena and Anil</td><td>NT-03</td></tr>
+    <tr><td>5 Dec 2026</td><td>Ravi Iyer files a SCORES complaint</td><td>NT-05</td></tr>
+    <tr><td>9 Dec 2026</td><td>Orbit RTA operations note on statements, nudges, pop-ups and monthly reporting</td><td>NT-06</td></tr>
+    <tr><td>10 Dec 2026</td><td>Claim on SN-1093 still pending; internal review opens</td><td>NT-03</td></tr></table>
 </section>
 
 <!-- EVIDENCE -->
 <section class="sec" id="s-evidence">
   <div class="kicker">Part C · Case file</div>
   <h1>Evidence folder</h1>
-  <p class="lead">Documents SIF-01 to SIF-06. Click a document to open it.</p>
+  <p class="lead">Documents NT-01 to NT-06. Click a document to open it.</p>
   <div id="ev-list"></div>
   <h2>Evidence limitations and requests</h2>
-  <ul class="b"><li>Obtain the complete investor-level ledger across all SIF strategies, folios, PAN-linked accounts and transaction statuses.</li><li>Obtain the RTA's timestamped source data, the valuation basis (cost or NAV) and a reconciliation of the consolidated and strategy dashboards.</li><li>Obtain the approved Investment Strategy Information Documents and the configuration and change logs for the threshold rule.</li><li>Obtain the investor communication history, restriction logs, exception reports and evidence of any prior threshold monitoring.</li><li>Confirm whether the pending purchase request is funded, accepted, allotted or merely initiated.</li></ul>
+  <ul class="b"><li>Obtain the full nomination history of SN-1093, including any nomination registered before 20 September 2026.</li><li>Obtain Orbit RTA's intake checklist for offline nomination forms and its record of the 20 September 2026 form.</li><li>Confirm how units held in statement-of-account form are classed for the transmission thresholds.</li><li>Obtain the change log for the online onboarding journey and the channel split of the 312 folios.</li><li>Obtain Orbit RTA's transmission register from 22 August 2026, including dates of receipt of complete documents.</li></ul>
 </section>
 
 <section class="sec" id="s-S1"></section>
@@ -272,50 +277,50 @@ const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&l
 
 // ═════════ EVIDENCE ═════════
 const EVIDENCE = [
- ['SIF-01','Internal compliance alert',`<div class="meta">From: Manager – Investor Operations · To: Compliance Executive · 8 December 2026, 10:15 a.m.<br>Subject: SIF investor threshold – monitoring exception</div><p>Our daily SIF dashboard has flagged investor account group PAN ending 4821. Two redemptions were processed on 7 December. The consolidated investor view shows a remaining value of ₹9.60 lakh. The individual strategy screens show balances of ₹5.10 lakh and ₹4.50 lakh. The product team says the investor should be assessed strategy-wise and therefore no action is needed. No debit restriction or investor notice has been initiated. Please advise whether this requires a compliance incident.</p>`],
- ['SIF-02','Investor holding snapshot',`<table class="t"><tr><th>Record</th><th>Investor / PAN</th><th>SIF strategy</th><th>Value as at 7 Dec 2026</th><th>System view</th></tr><tr><td>A</td><td>Aarav Mehta / PAN ending 4821</td><td>Strategy Alpha</td><td>₹5,10,000</td><td>Strategy dashboard</td></tr><tr><td>B</td><td>Aarav Mehta / PAN ending 4821</td><td>Strategy Beta</td><td>₹4,50,000</td><td>Strategy dashboard</td></tr><tr><td>C</td><td>Aarav Mehta / PAN ending 4821</td><td>Total shown</td><td>₹9,60,000</td><td>Consolidated dashboard</td></tr></table><p class="meta">The consolidated dashboard was generated at 8:00 a.m. on 8 December. The strategy screens were refreshed at 6:00 p.m. on 7 December. The records do not explain whether the values are at cost or at NAV, or whether pending transactions, linked folios or other holdings are included.</p>`],
- ['SIF-03','Transaction extract',`<table class="t"><tr><th>Date / time</th><th>Transaction</th><th>Strategy</th><th>Amount</th><th>Status in extract</th></tr><tr><td>1 Oct 2026</td><td>Purchase</td><td>Alpha</td><td>₹6,00,000</td><td>Settled</td></tr><tr><td>1 Oct 2026</td><td>Purchase</td><td>Beta</td><td>₹5,00,000</td><td>Settled</td></tr><tr><td>7 Dec 2026, 11:42 a.m.</td><td>Redemption</td><td>Alpha</td><td>₹90,000</td><td>Processed</td></tr><tr><td>7 Dec 2026, 3:18 p.m.</td><td>Redemption</td><td>Beta</td><td>₹50,000</td><td>Processed</td></tr><tr><td>8 Dec 2026, 9:05 a.m.</td><td>Purchase request</td><td>Beta</td><td>₹1,00,000</td><td>Pending; payment not confirmed</td></tr></table><p class="meta">The extract is a teaching record, not a complete RTA transaction ledger. Identify what additional source records are needed.</p>`],
- ['SIF-04','Operations email',`<div class="meta">From: Operations Manager · To: Head – Product; Compliance Executive · 8 December 2026, 11:05 a.m.<br>Subject: RE: SIF investor threshold – monitoring exception</div><p>The product dashboard was designed around strategy-level holdings. We have not configured a PAN-level alert for all cases. The team has not initiated a debit freeze, rebalancing communication or any investor notice. We are also unsure whether the pending purchase request should be counted. Please confirm the correct regulatory interpretation before we change the system.</p>`],
- ['SIF-05','Product control note',`<div class="meta">Prepared by: Product Control Analyst · 8 December 2026</div><p>The product note refers to an internal minimum investment parameter of ₹10 lakh. It does not cite the SEBI circular or the paragraph from which the parameter was configured. The note says: ‘Threshold is checked separately for each strategy; any investor with a balance in more than one strategy is treated as compliant if each strategy remains active.’ No legal or compliance sign-off is attached.</p>`],
- ['SIF-06','Investor service ticket',`<div class="meta">Ticket no.: INV-2026-1198 · 8 December 2026</div><p><b>Investor query:</b> ‘I redeemed part of my investment yesterday. I still have money in two SIF strategies. Please confirm whether I can make another redemption and whether any minimum holding requirement applies to me.’</p><p><b>Service agent response (draft, unsent):</b> ‘Your investments are above the minimum limit in each strategy. You may continue to transact normally.’ The response has not been approved by Compliance.</p>`]
+ ['NT-01','Onboarding log and folio MIS',`<div class="meta">Source: Sunrise AMC digital onboarding platform · Extract prepared 9 December 2026</div><table class="t"><tr><th>Folio</th><th>Opened</th><th>Channel</th><th>Holding</th><th>Nomination screen</th><th>Nomination</th><th>Opt-out declaration</th></tr><tr><td>SN-4471</td><td>15 Sep 2026, 21:14</td><td>Website</td><td>Single</td><td>“Skip for now” selected</td><td>None</td><td>None</td></tr></table><p><b>MIS – single-holder folios opened 1 September to 30 November 2026:</b> 2,140 folios opened; 1,611 with nomination; 217 with opt-out declaration; <b>312 with neither</b>. Statements of account for the 312 folios show the nomination field blank.</p><p class="meta">The extract does not show how many of the 312 folios came through each channel.</p>`],
+ ['NT-02','Nomination form, SN-1093',`<div class="meta">Offline nomination form received at Orbit RTA branch, Chennai · Dated 20 September 2026 · Inward no. ORB/NOM/88213</div><table class="t"><tr><th>Field</th><th>Entry on form</th></tr><tr><td>Folio / holder</td><td>SN-1093 / Kamala Iyer (single holder)</td></tr><tr><td>Nominee 1</td><td>Ravi Iyer – son – adult</td></tr><tr><td>Nominee 2</td><td>Meena Iyer – daughter – adult</td></tr><tr><td>Percentage share</td><td>Left blank</td></tr><tr><td>Holder's execution</td><td>Left thumb impression</td></tr><tr><td>Witness</td><td>One witness: “S. Krishnan” (signature; no address)</td></tr><tr><td>Display choice for statement</td><td>Not marked</td></tr><tr><td>RTA action</td><td>Registered on 22 September 2026; no deficiency recorded</td></tr></table>`],
+ ['NT-03','Transmission claim file, SN-1093',`<div class="meta">Orbit RTA claim reference TR/2026/4417</div><table class="t"><tr><th>Date</th><th>Record</th></tr><tr><td>10 Oct 2026</td><td>Claim by Ravi Iyer: transmission request form, death certificate with QR code, copy of statement of account (value ₹18.4 lakh). Claim made as nominee.</td></tr><tr><td>14 Oct 2026</td><td>Acknowledgement: “Your request has been received and will be processed in due course.” No list of missing or incorrect documents.</td></tr><tr><td>5 Nov 2026</td><td>RTA letter: nomination “not valid as one witness only”; claim to be treated as without nomination; claimant to submit (i) probate of will, (ii) affidavit from each legal heir, (iii) separate NOC from each legal heir, (iv) indemnity bond on stamp paper.</td></tr><tr><td>18 Nov 2026</td><td>Received: notarised affidavit-cum-NOC from Meena Iyer and Anil Iyer (apostilled in Singapore); indemnity bond. No probate (Mrs Iyer left no will).</td></tr><tr><td>10 Dec 2026</td><td>Status: “Pending – awaiting probate.” No written reasons sent to the claimant.</td></tr></table>`],
+ ['NT-04','Correspondence, SN-2208',`<div class="meta">Joint folio: Mr Prakash Desai and Mrs Sunita Desai · Mode of holding: anyone or survivor</div><p><b>12 October 2026 – Mrs Desai to Orbit RTA:</b> ‘My husband passed away on 1 October 2026. I enclose a copy of his death certificate. Please delete his name and continue the folio in my name.’</p><p><b>19 October 2026 – Orbit RTA to Mrs Desai:</b> ‘To process your request, please submit (1) fresh KYC documents, (2) an indemnity bond on non-judicial stamp paper and (3) a no-objection certificate from the legal heirs of the deceased.’</p><p class="meta">No further action recorded as at 10 December 2026.</p>`],
+ ['NT-05','SCORES complaint, Ravi Iyer',`<div class="meta">SCORES complaint registered 5 December 2026 · Entity: Sunrise Asset Management Company Ltd.</div><p>‘My mother passed away on 2 October 2026. I and my sister are her nominees. I submitted the claim on 10 October. The RTA first gave no list of documents and then, after almost a month, asked for probate, which SEBI no longer requires. All documents were given on 18 November, but the units are still not transferred. I request transfer of the units equally to both nominees and compensation for the delay.’</p>`],
+ ['NT-06','Orbit RTA operations note',`<div class="meta">From: Head – Operations, Orbit RTA · To: Compliance, Sunrise AMC · 9 December 2026</div><ul class="b"><li><b>Statements:</b> the statement-of-account template prints the nominee name where a nomination exists; for other folios the field is blank. The investor's display choice is not captured.</li><li><b>Nudges:</b> the bi-annual email/SMS campaign to folios without nomination has not been configured.</li><li><b>Pop-up:</b> a nomination pop-up appears on the mobile app at first log-in of the day; it is not live on the website.</li><li><b>Transmission reporting:</b> the monthly report to SEBI on transmission requests “has not been prepared; the format is under review”.</li></ul>`]
 ];
 
 // ═════════ FORMS ═════════
 const TA='ta', IN='in';
 const FORMS = {
- A:{kicker:'Part A · 25 minutes', title:'Regulatory orientation', lead:'Open each instrument in CamsLens. Use the short summary to confirm relevance and the long summary to identify the operative provisions. Then take the CamsLens quiz.', outputs:'Short summary · Long summary · Quiz', blocks:[
-  {id:'A1', t:'grid', title:'A1. Source map – short and long summaries', rh:'Instrument', rows:['SIF framework circular, 27 Feb 2025','Clarification circular, 9 Apr 2025','Monitoring circular, 29 Jul 2025','MF Master Circular, 20 Mar 2026, Chapter 21','Any later amendment located'],
+ A:{kicker:'Part A · 25 minutes', title:'Regulatory orientation', lead:'Open each circular in CamsLens. Use the short summary to confirm relevance and the long summary to identify the operative provisions. Then take the CamsLens quiz.', outputs:'Short summary · Long summary · Quiz', blocks:[
+  {id:'A1', t:'grid', title:'A1. Source map – short and long summaries', rh:'Instrument', rows:['Nomination circular, 29 May 2026','Transmission circular, 23 Jul 2026','Circulars superseded or amended by these (as listed in CamsLens or the circular)'],
    cols:[{l:'Short summary: why it is relevant (own words)',k:TA},{l:'Long summary: operative provisions identified',k:TA},{l:'SEBI paragraph verified',k:IN},{l:'Status',k:'sel',o:['','Matched','Qualified','Not found']}]},
-  {id:'A2', t:'grid', title:'A2. Rule-element grid', rh:'Rule element', rows:['Minimum investment threshold','Aggregation basis','Holdings excluded','Investors exempt','Monitoring frequency','Definition of active breach','Treatment of fall in market value','Restriction on units','Investor notice and cure period','Automatic redemption','Responsibilities (AMC, RTA, Depositories)','Current consolidated provision'],
+  {id:'A2', t:'grid', title:'A2. Rule-element grid', rh:'Rule element', rows:['Nomination for new single-holder folios and opt-out','Nomination for joint folios; consent of joint holders','Number of nominees','Online nomination: validation','Offline nomination: signature, thumb impression, witnesses','Mandatory and optional fields; apportionment without percentage','Statements, nudges and pop-ups; existing folios','Scope of transmission framework; nominee\'s capacity','Transmission categories and thresholds','Documents: probate, affidavit-cum-NOC, indemnity','Acknowledgement, 21-day limit, reasons in writing','Surviving joint holder; monthly reporting to SEBI'],
    cols:[{l:'Position per CamsLens (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Verified',k:'sel',o:['','Y','N']}]},
-  {id:'A3', t:'fields', title:'A3. CamsLens quiz record (not graded)', fields:[{l:'Date and time of attempt',k:IN},{l:'Score',k:IN},{l:'Questions answered incorrectly (topic)',k:TA},{l:'Rule element to revisit before Part C',k:TA}]}]},
- B:{kicker:'Part B · 20 minutes', title:'Questions in context', lead:'Use the CamsLens FAQs to answer each case question. Then check the answer against the SEBI text and the SEBI FAQs on SIFs (September 2026).', outputs:'FAQ', blocks:[
-  {id:'B', t:'grid', title:'Case questions', rh:'Case question', rows:['B1. Is the threshold tested strategy-wise or at PAN level across all strategies?','B2. Which holdings count? Do regular MF schemes or a pending purchase count?','B3. Does a fall below the threshold caused by redemption differ from one caused by a fall in NAV?','B4. What must the AMC do on detecting an active breach, and within what period?','B5. May the AMC process a redemption that takes the investor below the threshold?','B6. Who is responsible for monitoring, systems and investor communication?'],
-   cols:[{l:'CamsLens FAQ used and its answer (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Consistent with SEBI FAQ?',k:'sel',o:['','Y','N','Not covered']},{l:'Application to Sunrise facts',k:TA}]}]},
- S1:{kicker:'Part C · Stage 1 · 40 minutes', title:'Compliance Executive – Preliminary Investigation Report', lead:'To: Chief Compliance Officer · Subject: SIF minimum investment threshold – preliminary investigation. Apply the rule elements from Part A and the FAQ findings from Part B. Cite the SEBI paragraph for every proposition.', outputs:'Compliance handbook', blocks:[
+  {id:'A3', t:'fields', title:'A3. CamsLens quiz record (not graded)', fields:[{l:'Date and time of attempt',k:IN},{l:'Score (both circulars)',k:IN},{l:'Questions answered incorrectly (topic)',k:TA},{l:'Rule element to revisit before Part C',k:TA}]}]},
+ B:{kicker:'Part B · 20 minutes', title:'Questions in context', lead:'Use the CamsLens FAQs to answer each case question. Then check the answer against the SEBI circular text. Mark “Not covered” where the FAQs are silent.', outputs:'FAQ', blocks:[
+  {id:'B', t:'grid', title:'Case questions', rh:'Case question', rows:['B1. Could Sunrise open folio SN-4471 without a nomination or an opt-out declaration after 1 September 2026?','B2. Is Mrs Iyer\'s thumb-impression nomination with one witness valid? If not, what follows for the claim?','B3. With two nominees and no percentage stated, how are the units apportioned, and in what capacity do the nominees hold them?','B4. Which documentation category applies to a ₹18.4 lakh holding in statement-of-account form, and could Orbit RTA insist on probate?','B5. What may Orbit RTA ask of Mrs Desai as surviving joint holder?','B6. What acknowledgement, timeline and reporting duties apply to transmission claims, and on whom?'],
+   cols:[{l:'CamsLens FAQ used and its answer (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Consistent with SEBI text?',k:'sel',o:['','Y','N','Not covered']},{l:'Application to Sunrise facts',k:TA}]}]},
+ S1:{kicker:'Part C · Stage 1 · 40 minutes', title:'Compliance Executive – Preliminary Investigation Report', lead:'To: Chief Compliance Officer · Subject: Nomination and transmission – preliminary investigation. Apply the rule elements from Part A and the FAQ findings from Part B. Cite the SEBI paragraph for every proposition.', outputs:'Compliance handbook', blocks:[
   {id:'R', t:'fields', title:'Report', fields:[
-   {l:'1. Executive summary',k:'big',h:'What is the issue? What is your preliminary risk view? What decision or direction do you seek from the CCO?'},
-   {l:'2. Chronology',k:'big',h:'Date and time, event, source record, the investor\'s aggregate holding after the event, and whether verified.'},
+   {l:'1. Executive summary',k:'big',h:'What are the issues? What is your preliminary risk view? What decision or direction do you seek from the CCO?'},
+   {l:'2. Chronology',k:'big',h:'Date, event, source record (NT-xx), and whether verified. Fix the date on which all required documents were received for SN-1093.'},
    {l:'3. Facts and evidence',k:'big',h:'Separate established facts, system representations, allegations, assumptions and missing information.'},
-   {l:'4. Regulatory position verified',k:'big',h:'SEBI instrument, number, date, paragraph and current Master Circular provision for each proposition.'},
-   {l:'5. Application to the facts',k:'big',h:'Address the pending purchase request, the valuation basis and the inconsistent dashboards.'},
-   {l:'6. Risk and investor impact',k:'big',h:'Investor harm, transaction risk, regulatory exposure, control weakness and urgency.'},
-   {l:'7. Gaps and further checks',k:'big',h:'Records or confirmations still required, with owner and target time.'},
-   {l:'8. Recommendation to CCO',k:'big',h:'Proportionate interim steps and why they are lawful, necessary and proportionate.'}]},
+   {l:'4. Regulatory position verified',k:'big',h:'SEBI circular, number, date and paragraph for each proposition; note where CamsLens was silent or imprecise.'},
+   {l:'5. Application to the facts',k:'big',h:'Address SN-4471 and the 312 folios, the SN-1093 nomination and claim, SN-2208, statements, nudges, pop-ups and reporting.'},
+   {l:'6. Risk and investor impact',k:'big',h:'Investor harm, the SCORES complaint, regulatory exposure, control weakness at the AMC and the RTA, and urgency.'},
+   {l:'7. Gaps and further checks',k:'big',h:'Records or confirmations still required, with owner and target date.'},
+   {l:'8. Recommendation to CCO',k:'big',h:'Proportionate immediate and corrective steps, and why.'}]},
   {id:'EM', t:'grid', title:'Evidence matrix', rh:'#', rows:['1','2','3','4'], cols:[{l:'Issue / proposition',k:TA},{l:'Evidence supporting it',k:TA},{l:'Evidence against / limitation',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Preliminary finding',k:TA}]},
-  {id:'HB', t:'grid', title:'Compliance handbook to controls (columns 1–4)', note:'Use the CamsLens compliance handbook. Record obligations in your own words.', rh:'#', rows:['1','2','3','4','5','6'], cols:[{l:'Obligation (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Responsible entity',k:IN},{l:'Status at Sunrise (Met / Not met / Unknown) and evidence (SIF-xx)',k:TA}]}]},
- S2:{kicker:'Part C · Stage 2 · 30 minutes', title:'Chief Compliance Officer – Decision Note and Action Tracker', lead:'To: Chief Executive Officer / relevant committee · Subject: Decision on SIF threshold monitoring exception. You are reviewing an Executive report prepared by another student. Do not merely endorse it.', outputs:'Compliance handbook', peer:true, blocks:[
+  {id:'HB', t:'grid', title:'Compliance handbook to controls (columns 1–4)', note:'Use the CamsLens compliance handbooks for both circulars. Record obligations in your own words.', rh:'#', rows:['1','2','3','4','5','6'], cols:[{l:'Obligation (own words)',k:TA},{l:'SEBI source and paragraph',k:IN},{l:'Responsible entity (AMC / RTA)',k:IN},{l:'Status at Sunrise (Met / Not met / Unknown) and evidence (NT-xx)',k:TA}]}]},
+ S2:{kicker:'Part C · Stage 2 · 30 minutes', title:'Chief Compliance Officer – Decision Note and Action Tracker', lead:'To: Chief Executive Officer / relevant committee · Subject: Decision on nomination and transmission compliance review. You are reviewing an Executive report prepared by another student. Do not merely endorse it.', outputs:'Compliance handbook', peer:true, blocks:[
   {id:'R', t:'fields', title:'Decision note', fields:[
-   {l:'1. Decision required',k:'big',h:'The decision required and its time sensitivity.'},
+   {l:'1. Decision required',k:'big',h:'The decisions required and their time sensitivity, including the pending claim and the SCORES complaint.'},
    {l:'2. Independent review of the Executive\'s report',k:'big',h:'Findings you accept, reject or require to be tested further, with reasons.'},
    {l:'3. Compliance handbook cross-check',k:'big',h:'Each obligation engaged, its SEBI paragraph, and whether the Executive\'s recommendations address it.'},
-   {l:'4. Regulatory conclusion',k:'big',h:'Compliance, control deficiency, potential breach or unresolved question – and why.'},
-   {l:'5. Immediate directions',k:'big',h:'Interim controls, transaction handling, communication hold or review, escalation – each tied to verified authority and facts.'},
-   {l:'6. Corrective and preventive action',k:'big',h:'System, process, training, governance and testing actions.'},
-   {l:'7. Escalation and reporting',k:'big',h:'Senior management, Trustees, Board or SEBI – required or to be considered, and why. Do not assume an external reporting duty without verifying it.'},
+   {l:'4. Regulatory conclusion',k:'big',h:'For each folio and system gap: compliance, control deficiency, breach or unresolved question – and why.'},
+   {l:'5. Immediate directions',k:'big',h:'Settlement of SN-1093, correction of SN-2208, investor communication, response to the complaint – each tied to verified authority and facts.'},
+   {l:'6. Corrective and preventive action',k:'big',h:'Onboarding journey, the 312 folios, statements, nudges, pop-ups, RTA intake checks, training and testing.'},
+   {l:'7. Escalation and reporting',k:'big',h:'Senior management, Trustees, Board, Compliance Test Report, SEBI monthly reports – required or to be considered, and why.'},
    {l:'8. Closure criteria',k:'big',h:'Evidence required to close each action and who will validate closure.'}]},
   {id:'AT', t:'grid', title:'CCO action tracker', rh:'No.', rows:['1','2','3','4','5'], cols:[{l:'Direction / action',k:TA},{l:'Obligation and SEBI basis',k:IN},{l:'Owner',k:IN},{l:'Deadline',k:IN},{l:'Evidence of completion',k:IN},{l:'Escalation if overdue',k:IN}]},
-  {id:'DS', t:'grid', title:'Decision status', rh:'Category', rows:['Confirmed regulatory breach','Potential breach – further verification required','Control deficiency / process weakness','No breach established on present evidence','Interim precautionary action required'], cols:[{l:'Applies?',k:'sel',o:['','Yes','No']},{l:'Explanation',k:IN}]}]}
+  {id:'DS', t:'grid', title:'Decision status', rh:'Category', rows:['Confirmed regulatory breach','Potential breach – further verification required','Control deficiency / process weakness','No breach established on present evidence','Immediate investor remediation required'], cols:[{l:'Applies?',k:'sel',o:['','Yes','No']},{l:'Explanation',k:IN}]}]}
 };
 const LIMITS = {ta:800, in:200, big:3000};
 
@@ -352,7 +357,7 @@ function toast(m,bad){const t=document.createElement('div');t.className='toast'+
 const NAV = [
  {g:'Orientation'},{id:'overview',l:'Overview'},{id:'prelab',l:'Pre-lab study pack'},{id:'rules',l:'CamsLens rules'},
  {g:'Lab exercise'},{id:'A',l:'Part A – Orientation',gate:'A'},{id:'B',l:'Part B – Questions',gate:'B'},
- {g:'Part C – Case file'},{id:'brief',l:'Case brief',gate:'S1'},{id:'timeline',l:'Event timeline',gate:'S1'},{id:'evidence',l:'Evidence SIF-01 to 06',gate:'S1'},
+ {g:'Part C – Case file'},{id:'brief',l:'Case brief',gate:'S1'},{id:'timeline',l:'Event timeline',gate:'S1'},{id:'evidence',l:'Evidence NT-01 to 06',gate:'S1'},
  {g:'Part C – Submissions'},{id:'S1',l:'Stage 1 – Executive',gate:'S1'},{id:'S2',l:'Stage 2 – CCO',gate:'S2'},
  {g:'Feedback'},{id:'results',l:'My results',stu:true},{id:'fac',l:'Faculty dashboard',fac:true}
 ];
@@ -423,7 +428,7 @@ function buildForm(stage){
   if(SUBMITTED[stage]) lockForm(stage);
 }
 function updateCC(el){const c=document.querySelector(`[data-cc="${el.dataset.k}"]`);if(c)c.textContent=el.value.length+' / '+el.maxLength;}
-function draftKey(stage){return 'sunrise_draft_'+(STU?STU.roll:'x')+'_'+stage;}
+function draftKey(stage){return 'sunrise_nt_draft_'+(STU?STU.roll:'x')+'_'+stage;}
 function collect(stage){const o={};document.querySelectorAll(`#s-${stage} [data-k]`).forEach(el=>{if(el.value.trim())o[el.dataset.k]=el.value.trim();});return o;}
 function saveDraft(stage){LS.set(draftKey(stage),JSON.stringify(collect(stage)));}
 function restoreDraft(stage){let d={};try{d=JSON.parse(LS.get(draftKey(stage))||'{}')}catch(e){} Object.keys(d).forEach(k=>{const el=document.querySelector(`#s-${stage} [data-k="${k}"]`);if(el)el.value=d[k];});}
@@ -454,9 +459,9 @@ function submitStage(stage){
   post(payload).then(()=>{
     note.textContent='Submitted. AI evaluation in progress – this may take up to a minute…';
     poll(rid,r=>{
-      if(r.status==='ready'){SUBMITTED[stage]=true;LS.set('sunrise_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();note.textContent='Submitted · reference '+(r.id||'');document.getElementById('res-'+stage).innerHTML=resultHTML(r.result);toast('Submission recorded and evaluated');}
-      else if(r.status==='error'){ if(/already submitted|recorded/i.test(r.error||'')){SUBMITTED[stage]=true;LS.set('sunrise_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();} else {btn.disabled=false;btn.textContent='Review and submit';} note.textContent=r.error||'Submission could not be processed.';}
-      else {note.textContent='Your submission was sent. The evaluation is taking longer than usual – check “My results” shortly. Do not resubmit.';SUBMITTED[stage]=true;LS.set('sunrise_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();}
+      if(r.status==='ready'){SUBMITTED[stage]=true;LS.set('sunrise_nt_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();note.textContent='Submitted · reference '+(r.id||'');document.getElementById('res-'+stage).innerHTML=resultHTML(r.result);toast('Submission recorded and evaluated');}
+      else if(r.status==='error'){ if(/already submitted|recorded/i.test(r.error||'')){SUBMITTED[stage]=true;LS.set('sunrise_nt_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();} else {btn.disabled=false;btn.textContent='Review and submit';} note.textContent=r.error||'Submission could not be processed.';}
+      else {note.textContent='Your submission was sent. The evaluation is taking longer than usual – check “My results” shortly. Do not resubmit.';SUBMITTED[stage]=true;LS.set('sunrise_nt_sub_'+STU.roll+'_'+stage,'1');lockForm(stage);renderNav();}
     });
   }).catch(()=>{btn.disabled=false;btn.textContent='Review and submit';toast('Could not reach the server. Your draft is saved; please try again.',true);});
 }
@@ -497,7 +502,7 @@ function startStudent(){
   IS_FAC=false; document.getElementById('ov-login').classList.add('hidden');
   document.getElementById('u-name').textContent=STU.name+' · '+STU.roll;
   document.getElementById('u-av').textContent=STU.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  ['A','B','S1','S2'].forEach(s=>{if(LS.get('sunrise_sub_'+STU.roll+'_'+s))SUBMITTED[s]=true;});
+  ['A','B','S1','S2'].forEach(s=>{if(LS.get('sunrise_nt_sub_'+STU.roll+'_'+s))SUBMITTED[s]=true;});
   refreshStages(); go('overview');
 }
 function showFac(on){document.getElementById('ov-login').classList.toggle('hidden',on);document.getElementById('ov-fac').classList.toggle('hidden',!on);if(on)document.getElementById('f-pass').focus();}
@@ -587,7 +592,7 @@ function exportCSV(){
   const cols=['id','time','name','roll','email','stage','aiTotal','aiMax','finalScore','status','emailed','peerReportId','finalFeedback','answerText'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const csv=[cols.join(',')].concat(FAC.submissions.map(s=>cols.map(c=>q(s[c])).join(','))).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='sunrise_sif_submissions.csv';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='sunrise_nomination_transmission_submissions.csv';a.click();
 }
 
 // ═════════ INIT ═════════
